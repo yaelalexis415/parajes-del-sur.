@@ -1,0 +1,555 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174d70"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Parajes del Sur — Libro de territorios</title><meta name="book-version" content="1.1-funciones-restauradas"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174d70"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Parajes del Sur — Catálogo 2.7 · prueba de zonas</title><style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#172b3a;background:#f4f7fa}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;z-index:30;background:#174d70;color:white;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px #0002}h1{font-size:1.05rem;margin:0}header p{margin:2px 0 0;font-size:.78rem}.headtxt{flex:1}.iconbtn{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#174d70;font-size:1.55rem;display:grid;place-items:center;padding:0}.wrap{padding:8px 10px 90px;max-width:950px;margin:auto}.panel{background:white;border-radius:14px;padding:10px;margin:8px 0;box-shadow:0 2px 10px #1231}input,textarea,button,select{font:inherit}input,textarea,select{width:100%;padding:12px;border:1px solid #b8c7d1;border-radius:10px;margin:6px 0}button,.btn{border:0;border-radius:10px;padding:11px 13px;background:#175d88;color:white;font-weight:600;cursor:pointer}.secondary{background:#e7f0f6;color:#174d70}.map-panel{padding:7px}.map-title{font-size:.9rem;font-weight:700;margin:3px 4px 7px}.mapwrap{position:relative;touch-action:pan-y;line-height:0}.mapwrap img{width:100%;height:auto;display:block;border-radius:8px;user-select:none;-webkit-user-drag:none}#hotspots{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.hotspot{fill:#ffdf00;fill-opacity:0;stroke:transparent;stroke-width:5;pointer-events:all;cursor:pointer;touch-action:manipulation}.hotspot:active{fill:#20a05a;fill-opacity:.24;stroke:#174d70;stroke-opacity:.9}.list{display:grid;gap:8px}.territory{display:grid;grid-template-columns:58px 1fr;gap:8px;text-align:left;width:100%;background:#f0f6fa;color:#16394e;border:1px solid #d7e2e9}.territory strong{font-size:1.1rem}.territory small{display:block;font-weight:400;color:#4b6575}.territory .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.territory .maplink{display:inline-block;text-decoration:none;background:#175d88;color:white;border-radius:8px;padding:8px 10px;font-weight:600;font-size:.88rem}.territory .notebtn{padding:8px 10px;font-size:.88rem}.hide{display:none!important}.hint{font-size:.84rem;color:#4e6472}.status{font-size:.85rem;color:#26734b;min-height:1.2em}.fab{position:fixed;right:17px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;font-size:2rem;padding:0;box-shadow:0 4px 14px #0004}.drawer{position:fixed;inset:0;z-index:50;background:#0006;display:none}.drawer.open{display:block}.drawerbox{position:absolute;right:0;top:0;bottom:0;width:min(90vw,420px);overflow:auto;background:#f4f7fa;padding:12px;box-shadow:-4px 0 16px #0003}.drawerhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.drawerhead h2{font-size:1.1rem}.note-modal{position:fixed;inset:0;z-index:60;background:#0007;display:none;align-items:flex-end;justify-content:center}.note-modal.open{display:flex}.note-box{background:white;width:100%;max-width:650px;border-radius:18px 18px 0 0;padding:18px;max-height:85vh;overflow:auto}.note-box h2{margin:0 0 8px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.empty{padding:12px;color:#526777}
+
+.maptools{position:sticky;top:64px;z-index:8;display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px;padding:7px 3px;background:#fff;border-radius:10px;box-shadow:0 2px 8px #1232}.maptools button{padding:9px 11px;font-size:.88rem;min-height:40px}.mapwrap{position:relative;overflow:auto;max-height:72vh;border-radius:8px;touch-action:none;overscroll-behavior:contain;cursor:grab;-webkit-overflow-scrolling:touch}.mapwrap:active{cursor:grabbing}.mapstage{position:relative;width:100%;min-width:100%;line-height:0;user-select:none;-webkit-user-select:none;touch-action:none}.mapstage img{width:100%;height:auto;display:block;pointer-events:none}.mapstage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mapstage .hotspot{pointer-events:none}.mapstage.touch-on svg{pointer-events:auto}.mapstage.touch-on .hotspot{pointer-events:all;stroke:transparent;stroke-width:0;fill:#ffd400;fill-opacity:0}.mapstage.touch-on .hotspot:active{fill:#20a05a;fill-opacity:.28;stroke:transparent}.mapwrap:fullscreen{background:#fff;max-height:none;padding:12px}.mapwrap:fullscreen .mapstage{width:min(100%,1600px);margin:auto}.maptools button.active{background:#175d88;color:#fff}@media(max-width:520px){.maptools{top:58px}.maptools button{flex:1 1 auto;padding:9px 8px;font-size:.82rem}}</style><style>
+:root{--book-top:66px;--book-navy:#174d70;--book-ink:#183346;--book-soft:#eef4f8}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:#edf2f6;color:var(--book-ink)}
+.book-header{height:var(--book-top);display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--book-navy);color:#fff;box-shadow:0 3px 14px #102c3d33;position:relative;z-index:100}
+.book-menu-button{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#174d70;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 7px #102c3d22}.book-menu-button:focus-visible{outline:3px solid #ffd45c;outline-offset:2px}
+.book-brand{display:flex;align-items:center;gap:10px;min-width:190px}
+.book-logo{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--book-navy);display:grid;place-items:center;font-size:21px;font-weight:800}
+.book-brand strong{display:block;font-size:1rem;line-height:1.1}.book-brand small{display:block;font-size:.72rem;opacity:.86;margin-top:3px}
+.book-spacer{flex:1}
+.book-page-name{font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(35vw,320px)}
+.book-nav{display:flex;align-items:center;gap:6px}
+.book-nav button{width:38px;height:38px;border:1px solid #ffffff45;border-radius:10px;background:#ffffff17;color:#fff;font-size:20px;cursor:pointer}
+.book-nav button:disabled{opacity:.35;cursor:default}
+.book-page-counter{font-size:.75rem;min-width:56px;text-align:center;opacity:.9;font-variant-numeric:tabular-nums}
+.book-track{height:calc(100dvh - var(--book-top));width:100vw;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.book-track::-webkit-scrollbar{display:none}
+.book-page{flex:0 0 100vw;width:100vw;height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;position:relative;background:#f4f7fa;overscroll-behavior-y:contain}
+.page-parajes{transform:translateZ(0);}
+.page-parajes .wrap{max-width:1100px}
+.page-parajes .panel{box-shadow:0 2px 12px #1232}
+.page-parajes .fab{z-index:30}
+.page-parajes .drawer,.page-parajes .note-modal{z-index:60}
+.arecas-page-wrap{max-width:1100px;margin:0 auto;padding:16px 14px 30px}
+.arecas-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.arecas-heading h2{margin:2px 0 4px;font-size:1.35rem;color:#173c54}
+.arecas-heading p{margin:0;color:#587181;font-size:.86rem}
+.eyebrow{font-size:.68rem;letter-spacing:.13em;font-weight:800;color:#39728f}
+.arecas-pill{padding:8px 12px;background:#dcecf5;color:#174d70;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.arecas-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px;background:white;border-radius:12px;box-shadow:0 2px 10px #1232;margin-bottom:10px;position:sticky;top:0;z-index:8}
+.arecas-controls button{min-height:40px;padding:8px 14px;border:0;border-radius:9px;background:#e8f1f6;color:#174d70;font:600 .88rem system-ui;cursor:pointer}
+.arecas-controls button.active{background:#175d88;color:#fff}
+.drawer{z-index:220}
+.drawerbox{z-index:221}
+.arecas-map-stage .arecas-link{pointer-events:none}
+.arecas-map-stage.touch-on .arecas-svg{pointer-events:auto}
+.arecas-map-stage.touch-on .arecas-link{pointer-events:all}
+.arecas-map-stage.touch-on .arecas-link:hover .arecas-hit,.arecas-map-stage.touch-on .arecas-link:focus .arecas-hit{fill:#19a56b;fill-opacity:.17;stroke:#08764a;stroke-opacity:.8}
+
+.arecas-map-viewport{width:100%;max-height:calc(100dvh - 220px);overflow:auto;background:white;border-radius:12px;box-shadow:0 2px 12px #102c3d22;overscroll-behavior:contain;touch-action:none;position:relative}
+.arecas-map-stage{position:relative;width:min(100%,791px);min-width:100%;margin:0 auto;line-height:0;transform-origin:top left;user-select:none;-webkit-user-select:none}
+.arecas-map-stage img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.arecas-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.arecas-link{pointer-events:auto;cursor:pointer;outline:none}
+.arecas-hit{fill:#ffdf00;fill-opacity:0;stroke:transparent;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:all;cursor:pointer;transition:fill-opacity .12s,stroke-opacity .12s}
+.arecas-link:hover .arecas-hit,.arecas-link:focus .arecas-hit{fill:#19a56b;fill-opacity:.17;stroke:#08764a;stroke-opacity:.8}
+.arecas-link:active .arecas-hit{fill:#12a768;fill-opacity:.28}
+.arecas-hint{font-size:.82rem;color:#557080;margin:9px 3px 14px}
+.arecas-list-panel{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 10px #1232;margin-bottom:16px}
+.arecas-list-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.arecas-list-head h3{font-size:1rem;margin:2px 0 8px}.arecas-list-head span{font-size:.76rem;color:#5c7482}
+.arecas-list-panel input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #c4d2da;border-radius:9px;font:inherit;margin:7px 0 10px}
+.arecas-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px}
+.arecas-result{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;background:#f2f7fa;border:1px solid #dbe6ec;border-radius:9px;color:#18394c;text-decoration:none;min-width:0}
+.arecas-result strong{min-width:38px;font-size:.95rem}.arecas-result span{font-size:.78rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.page-coming{display:grid;place-items:center;background:linear-gradient(145deg,#edf4f8,#f9fbfc)}
+.coming-card{position:relative;width:min(88%,620px);background:white;border:1px solid #d9e5eb;border-radius:20px;padding:clamp(22px,5vw,44px);box-shadow:0 12px 40px #1232;overflow:hidden}
+.coming-card h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:7px 0 12px;color:#173c54}.coming-card p{line-height:1.55;color:#567080;max-width:48ch}.coming-mark{position:absolute;right:18px;top:8px;font-size:6rem;font-weight:900;color:#eaf2f6;line-height:1}
+.coming-status{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:999px;background:#fff4d8;color:#856018;font-size:.75rem;font-weight:800}
+@media(max-width:600px){:root{--book-top:62px}.book-header{gap:7px;padding:7px 9px}.book-menu-button{flex-basis:38px;width:38px;height:38px;font-size:23px}.book-logo{width:38px;height:38px}.book-brand{min-width:0;gap:8px}.book-brand strong{font-size:.9rem}.book-brand small{font-size:.64rem}.book-page-name{max-width:28vw;font-size:.78rem}.book-nav{gap:4px}.book-nav button{width:34px;height:34px}.book-page-counter{min-width:45px;font-size:.68rem}.arecas-page-wrap{padding:10px 8px 24px}.arecas-map-viewport{max-height:calc(100dvh - 195px)}.arecas-results{grid-template-columns:1fr 1fr}.arecas-result{gap:7px;padding:8px}.arecas-result span{font-size:.72rem}}
+</style></head><body><header class="book-header"><button type="button" class="book-menu-button" id="menuBtn" aria-label="Buscar territorios" title="Buscar territorios">☰</button><div class="book-brand"><div class="book-logo">PS</div><div><strong>Parajes del Sur</strong><small>Libro digital de territorios</small></div></div><div class="book-spacer"></div><div class="book-page-name" id="bookPageName">Parajes del Sur</div><nav class="book-nav" aria-label="Navegación del libro"><button type="button" id="bookPrev" aria-label="Página anterior">‹</button><span class="book-page-counter" id="bookCounter">1 / 4</span><button type="button" id="bookNext" aria-label="Página siguiente">›</button></nav></header>
+<div class="book-track" id="bookTrack">
+<section class="book-page page-parajes" id="page-parajes" aria-label="Parajes del Sur"><main class="wrap">
+<section class="panel map-panel"><div class="map-title">Plano de Parajes del Sur</div><div class="maptools"><button type="button" id="touchToggle" class="secondary">◎ Activar zonas táctiles</button><button type="button" id="zoomOut" class="secondary" aria-label="Alejar">−</button><button type="button" id="zoomIn" class="secondary" aria-label="Acercar">＋</button><button type="button" id="zoomReset" class="secondary">Ajustar</button><button type="button" id="fullMap" class="secondary">⛶ Pantalla completa</button></div><div class="mapwrap" id="mapwrap"><div class="mapstage" id="mapstage"><img id="map" src="plano_parajes.png" alt="Plano de Parajes del Sur"><svg id="hotspots" viewBox="0 0 2048 1582" preserveAspectRatio="none" aria-label="Zonas táctiles de los 201 territorios">
+<polygon class="hotspot" data-key="1A" points="41,111 41,135 363,135 363,111" aria-label="Territorio 1A" />
+<polygon class="hotspot" data-key="1B" points="41,152 41,179 123,179 124,245 125,247 154,248 153,151" aria-label="Territorio 1B" />
+<polygon class="hotspot" data-key="1C" points="197,148 197,179 322,179 322,148" aria-label="Territorio 1C" />
+<polygon class="hotspot" data-key="1D" points="170,197 170,225 172,227 358,228 359,340 380,340 380,147 359,147 358,143 338,144 337,195" aria-label="Territorio 1D" />
+<polygon class="hotspot" data-key="2B" points="590,213 590,110 588,111 587,210 564,209 565,135 370,134 371,113 586,113 586,111 369,111 367,114 368,138 561,137 562,209 560,211 562,213" aria-label="Territorio 2B" />
+<polygon class="hotspot" data-key="2C" points="397,151 397,181 532,181 532,151" aria-label="Territorio 2C" />
+<polygon class="hotspot" data-key="2D" points="551,213 525,217 509,223 489,233 485,233 463,249 460,249 452,258 438,269 436,273 411,298 400,317 395,321 383,343 402,356 405,360 414,341 430,315 442,300 445,299 465,278 468,280 493,260 502,257 505,258 540,246 552,245 553,216" aria-label="Territorio 2D" />
+<polygon class="hotspot" data-key="2E" points="581,267 526,275 501,282 485,290 475,297 457,315 426,360 423,361 423,365 428,366 436,373 444,376 466,343 485,322 499,312 516,304 582,287" aria-label="Territorio 2E" />
+<polygon class="hotspot" data-key="2F" points="580,318 578,317 576,320 529,328 512,334 502,341 488,356 465,389 469,389 487,404 509,372 520,361 535,353 577,341 578,345 580,345" aria-label="Territorio 2F" />
+<polygon class="hotspot" data-key="2G" points="579,365 550,370 530,377 519,388 507,409 507,413 510,413 526,427 527,430 530,429 530,424 538,407 547,398 579,387" aria-label="Territorio 2G" />
+<polygon class="hotspot" data-key="3A" points="431,395 418,403 306,491 323,514 448,417" aria-label="Territorio 3A" />
+<polygon class="hotspot" data-key="3B" points="476,438 474,437 472,439 455,427 419,473 396,494 361,513 322,528 320,527 321,562 322,563 324,559 379,538 402,527 417,517 442,491 474,443 478,443 475,440" aria-label="Territorio 3B" />
+<polygon class="hotspot" data-key="3C" points="519,461 502,452 501,448 499,450 495,449 497,452 472,487 447,518 426,539 386,565 328,594 327,588 325,587 325,598 328,610 326,614 329,621 331,621 330,615 332,613 355,607 412,587 437,574 450,564 461,553 478,531 507,484" aria-label="Territorio 3C" />
+<polygon class="hotspot" data-key="4A" points="531,500 517,522 571,557 586,534 537,502" aria-label="Territorio 4A" />
+<polygon class="hotspot" data-key="4B" points="501,537 487,559 566,611 573,614 587,593" aria-label="Territorio 4B" />
+<polygon class="hotspot" data-key="4C" points="460,581 464,585 465,590 480,618 497,638 507,644 526,651 581,663 581,636 577,637 524,617 502,596 485,570 475,573" aria-label="Territorio 4C" />
+<polygon class="hotspot" data-key="4D" points="434,598 414,614 465,682 468,682 487,667" aria-label="Territorio 4D" />
+<polygon class="hotspot" data-key="4E" points="389,614 368,630 447,740 468,725" aria-label="Territorio 4E" />
+<polygon class="hotspot" data-key="4F" points="349,636 326,653 399,752 401,757 413,771 435,754" aria-label="Territorio 4F" />
+<polygon class="hotspot" data-key="4G" points="476,728 471,758 580,776 585,746" aria-label="Territorio 4G" />
+<polygon class="hotspot" data-key="4H" points="498,682 494,705 579,721 583,699 582,697 515,685 501,681" aria-label="Territorio 4H" />
+<polygon class="hotspot" data-key="4I" points="441,796 443,799 576,830 581,806 447,774" aria-label="Territorio 4I" />
+<polygon class="hotspot" data-key="5A" points="759,650 745,653 729,660 607,702 617,731 769,678" aria-label="Territorio 5A" />
+<polygon class="hotspot" data-key="5B" points="818,743 805,724 802,724 744,766 712,783 693,789 663,794 608,797 609,817 606,823 610,824 625,821 665,818 697,813 719,807 746,795 764,784 818,745" aria-label="Territorio 5B" />
+<polygon class="hotspot" data-key="5C" points="793,702 777,686 735,709 734,711 694,729 662,737 610,745 607,744 606,769 677,767 705,761 722,753 741,741" aria-label="Territorio 5C" />
+<polygon class="hotspot" data-key="5D" points="736,613 610,637 614,660 741,636" aria-label="Territorio 5D" />
+<polygon class="hotspot" data-key="5E" points="714,565 605,583 610,613 625,612 719,595" aria-label="Territorio 5E" />
+<polygon class="hotspot" data-key="5F" points="671,530 604,535 606,561 672,556" aria-label="Territorio 5F" />
+<polygon class="hotspot" data-key="6A" points="806,420 804,419 804,414 795,415 794,420 672,420 672,457 806,457" aria-label="Territorio 6A" />
+<polygon class="hotspot" data-key="6B" points="600,365 599,409 806,409 806,365" aria-label="Territorio 6B" />
+<polygon class="hotspot" data-key="6C" points="596,313 596,357 807,357 807,313" aria-label="Territorio 6C" />
+<polygon class="hotspot" data-key="6D" points="606,258 606,305 807,305 807,258" aria-label="Territorio 6D" />
+<polygon class="hotspot" data-key="6E" points="663,208 663,252 806,252 806,208" aria-label="Territorio 6E" />
+<polygon class="hotspot" data-key="6F" points="662,152 662,201 803,201 803,152" aria-label="Territorio 6F" />
+<polygon class="hotspot" data-key="6G" points="612,243 645,244 645,144 642,143 643,140 872,144 871,114 613,114 612,116 611,112" aria-label="Territorio 6G" />
+<polygon class="hotspot" data-key="7A" points="850,162 850,197 1147,197 1147,162" aria-label="Territorio 7A" />
+<polygon class="hotspot" data-key="7B" points="851,215 851,242 989,242 989,215" aria-label="Territorio 7B" />
+<polygon class="hotspot" data-key="7C" points="869,266 869,296 988,296 988,266" aria-label="Territorio 7C" />
+<polygon class="hotspot" data-key="7D" points="849,313 849,343 984,343 984,313" aria-label="Territorio 7D" />
+<polygon class="hotspot" data-key="7E" points="849,365 849,402 985,402 984,365" aria-label="Territorio 7E" />
+<polygon class="hotspot" data-key="7F" points="853,416 853,449 995,449 995,416" aria-label="Territorio 7F" />
+<polygon class="hotspot" data-key="7G" points="846,461 846,489 1130,489 1130,461" aria-label="Territorio 7G" />
+<polygon class="hotspot" data-key="7H" points="1007,415 1007,445 1153,445 1153,415" aria-label="Territorio 7H" />
+<polygon class="hotspot" data-key="7I" points="1008,367 1008,397 1148,397 1148,367" aria-label="Territorio 7I" />
+<polygon class="hotspot" data-key="7J" points="1007,315 1007,344 1146,344 1146,315" aria-label="Territorio 7J" />
+<polygon class="hotspot" data-key="7K" points="1003,265 1003,295 1147,295 1147,264" aria-label="Territorio 7K" />
+<polygon class="hotspot" data-key="7L" points="1003,215 1003,245 1150,245 1150,215" aria-label="Territorio 7L" />
+<polygon class="hotspot" data-key="8A" points="1173,161 1173,192 1397,192 1397,161" aria-label="Territorio 8A" />
+<polygon class="hotspot" data-key="8B" points="1175,213 1175,244 1363,244 1363,213" aria-label="Territorio 8B" />
+<polygon class="hotspot" data-key="8C" points="1173,266 1173,299 1364,299 1364,266" aria-label="Territorio 8C" />
+<polygon class="hotspot" data-key="8D" points="1175,315 1175,341 1366,341 1366,315" aria-label="Territorio 8D" />
+<polygon class="hotspot" data-key="8E" points="1173,361 1173,397 1364,397 1364,361" aria-label="Territorio 8E" />
+<polygon class="hotspot" data-key="8F" points="1172,410 1172,445 1364,445 1364,410" aria-label="Territorio 8F" />
+<polygon class="hotspot" data-key="8G" points="1242,461 1242,500 1368,500 1368,461" aria-label="Territorio 8G" />
+<polygon class="hotspot" data-key="9A" points="1476,509 1476,540 1608,540 1608,509" aria-label="Territorio 9A" />
+<polygon class="hotspot" data-key="9B" points="1501,462 1501,495 1601,495 1601,462" aria-label="Territorio 9B" />
+<polygon class="hotspot" data-key="9C" points="1421,460 1421,501 1477,501 1477,460" aria-label="Territorio 9C" />
+<polygon class="hotspot" data-key="9D" points="1424,411 1424,443 1603,443 1603,411" aria-label="Territorio 9D" />
+<polygon class="hotspot" data-key="9E" points="1421,359 1421,393 1600,393 1600,359" aria-label="Territorio 9E" />
+<polygon class="hotspot" data-key="9F" points="1424,309 1424,342 1608,342 1608,309" aria-label="Territorio 9F" />
+<polygon class="hotspot" data-key="9G" points="1421,264 1421,295 1603,295 1603,264" aria-label="Territorio 9G" />
+<polygon class="hotspot" data-key="9H" points="1425,214 1425,243 1601,243 1602,240 1601,213" aria-label="Territorio 9H" />
+<polygon class="hotspot" data-key="9I" points="1407,160 1407,195 1605,194 1605,160" aria-label="Territorio 9I" />
+<polygon class="hotspot" data-key="10A" points="1662,162 1662,189 1861,189 1861,162" aria-label="Territorio 10A" />
+<polygon class="hotspot" data-key="10B" points="1658,213 1658,247 1840,247 1840,213" aria-label="Territorio 10B" />
+<polygon class="hotspot" data-key="10C" points="1666,262 1666,295 1832,295 1832,262" aria-label="Territorio 10C" />
+<polygon class="hotspot" data-key="10D" points="1662,310 1662,345 1835,345 1835,310" aria-label="Territorio 10D" />
+<polygon class="hotspot" data-key="10E" points="1669,359 1669,393 1831,393 1831,359" aria-label="Territorio 10E" />
+<polygon class="hotspot" data-key="10F" points="1661,410 1661,444 1831,444 1831,410" aria-label="Territorio 10F" />
+<polygon class="hotspot" data-key="10G" points="1666,459 1666,491 1837,491 1837,459" aria-label="Territorio 10G" />
+<polygon class="hotspot" data-key="10H" points="1661,508 1661,540 1840,540 1840,508" aria-label="Territorio 10H" />
+<polygon class="hotspot" data-key="10I" points="1859,192 1859,553 1893,553 1893,192" aria-label="Territorio 10I" />
+<polygon class="hotspot" data-key="11A" points="1736,570 1712,720 1751,726 1775,576" aria-label="Territorio 11A" />
+<polygon class="hotspot" data-key="11B" points="1682,568 1662,696 1695,701 1696,686 1700,669 1714,573" aria-label="Territorio 11B" />
+<polygon class="hotspot" data-key="11C" points="1632,563 1617,675 1643,679 1659,567" aria-label="Territorio 11C" />
+<polygon class="hotspot" data-key="11D" points="1594,567 1574,566 1569,601 1553,651 1540,673 1529,699 1510,721 1486,754 1509,774 1533,749 1557,718 1569,700 1582,673 1587,655 1592,624 1593,602 1595,595" aria-label="Territorio 11D" />
+<polygon class="hotspot" data-key="11E" points="1547,564 1522,564 1519,601 1501,664 1482,698 1457,722 1457,725 1468,744 1470,744 1493,720 1520,675 1532,650 1543,609" aria-label="Territorio 11E" />
+<polygon class="hotspot" data-key="11F" points="1609,686 1524,790 1550,811 1635,708" aria-label="Territorio 11F" />
+<polygon class="hotspot" data-key="11G" points="1656,720 1563,824 1586,845 1679,741" aria-label="Territorio 11G" />
+<polygon class="hotspot" data-key="11H" points="1707,743 1609,853 1633,875 1732,765" aria-label="Territorio 11H" />
+<polygon class="hotspot" data-key="12A" points="1622,903 1619,904 1619,1122 1653,1122 1653,904" aria-label="Territorio 12A" />
+<polygon class="hotspot" data-key="12B" points="1673,884 1673,1121 1708,1121 1708,884" aria-label="Territorio 12B" />
+<polygon class="hotspot" data-key="12C" points="1721,871 1721,1119 1760,1119 1760,871" aria-label="Territorio 12C" />
+<polygon class="hotspot" data-key="12D" points="1781,966 1781,1114 1809,1114 1809,966" aria-label="Territorio 12D" />
+<polygon class="hotspot" data-key="12E" points="1825,567 1805,568 1798,570 1800,572 1802,589 1807,679 1807,761 1802,817 1793,874 1792,891 1788,909 1785,941 1805,944 1809,942 1826,877 1834,834 1838,790 1837,710 1831,636 1824,580" aria-label="Territorio 12E" />
+<polygon class="hotspot" data-key="12F" points="1865,574 1861,758 1856,813 1846,863 1825,927 1828,1110 1850,1110 1850,1108 1829,1107 1828,925 1852,849 1860,799 1865,710 1866,594 1868,576 1881,577 1884,579 1885,778 1882,820 1877,850 1868,878 1869,879 1846,936 1848,1105 1850,1104 1848,938 1875,868 1880,848 1885,814 1888,760 1888,632 1886,579 1890,578 1890,576" aria-label="Territorio 12F" />
+<polygon class="hotspot" data-key="13A" points="1826,1138 1826,1361 1855,1361 1855,1138" aria-label="Territorio 13A" />
+<polygon class="hotspot" data-key="13B" points="1780,1137 1780,1348 1814,1348 1814,1137" aria-label="Territorio 13B" />
+<polygon class="hotspot" data-key="13C" points="1739,1134 1739,1345 1769,1345 1769,1134" aria-label="Territorio 13C" />
+<polygon class="hotspot" data-key="13D" points="1694,1138 1694,1391 1726,1391 1726,1138" aria-label="Territorio 13D" />
+<polygon class="hotspot" data-key="13E" points="1650,1138 1649,1379 1650,1386 1678,1386 1678,1138" aria-label="Territorio 13E" />
+<polygon class="hotspot" data-key="13F" points="1605,1192 1605,1389 1637,1389 1638,1196 1637,1192" aria-label="Territorio 13F" />
+<polygon class="hotspot" data-key="14A" points="1532,1145 1532,1384 1561,1384 1561,1145" aria-label="Territorio 14A" />
+<polygon class="hotspot" data-key="14B" points="1482,1150 1482,1361 1513,1361 1513,1150" aria-label="Territorio 14B" />
+<polygon class="hotspot" data-key="14C" points="1435,1141 1435,1385 1466,1385 1466,1141" aria-label="Territorio 14C" />
+<polygon class="hotspot" data-key="14D" points="1390,1144 1390,1389 1421,1389 1421,1144" aria-label="Territorio 14D" />
+<polygon class="hotspot" data-key="14E" points="1343,1143 1343,1406 1371,1406 1371,1143" aria-label="Territorio 14E" />
+<polygon class="hotspot" data-key="14F" points="1295,1142 1295,1394 1323,1394 1323,1142" aria-label="Territorio 14F" />
+<polygon class="hotspot" data-key="14G" points="1250,1140 1250,1369 1278,1369 1278,1140" aria-label="Territorio 14G" />
+<polygon class="hotspot" data-key="14H" points="1210,1207 1210,1366 1234,1366 1234,1207" aria-label="Territorio 14H" />
+<polygon class="hotspot" data-key="14I" points="1169,1167 1169,1398 1192,1398 1192,1167" aria-label="Territorio 14I" />
+<polygon class="hotspot" data-key="15A" points="1176,928 1176,1123 1198,1123 1198,928" aria-label="Territorio 15A" />
+<polygon class="hotspot" data-key="15B" points="1213,970 1213,1125 1237,1125 1237,970" aria-label="Territorio 15B" />
+<polygon class="hotspot" data-key="15C" points="1259,966 1259,1116 1289,1116 1289,966" aria-label="Territorio 15C" />
+<polygon class="hotspot" data-key="15D" points="1313,969 1313,1118 1346,1118 1346,969" aria-label="Territorio 15D" />
+<polygon class="hotspot" data-key="15E" points="1371,931 1371,1118 1394,1118 1394,931" aria-label="Territorio 15E" />
+<polygon class="hotspot" data-key="15F" points="1427,954 1427,1116 1454,1116 1454,954" aria-label="Territorio 15F" />
+<polygon class="hotspot" data-key="15G" points="1486,1002 1486,1118 1513,1118 1513,1002" aria-label="Territorio 15G" />
+<polygon class="hotspot" data-key="15H" points="1525,953 1525,1117 1553,1117 1553,953" aria-label="Territorio 15H" />
+<polygon class="hotspot" data-key="16A" points="1175,897 1175,923 1372,923 1375,919 1373,918 1372,897" aria-label="Territorio 16A" />
+<polygon class="hotspot" data-key="16B" points="1372,856 1176,856 1176,885 1372,885" aria-label="Territorio 16B" />
+<polygon class="hotspot" data-key="16C" points="1392,801 1390,802 1390,800 1383,798 1355,805 1178,805 1178,836 1364,836 1365,822 1370,818 1371,819 1379,815 1383,816 1392,811" aria-label="Territorio 16C" />
+<polygon class="hotspot" data-key="16D" points="1353,690 1314,691 1315,748 1172,747 1170,749 1170,790 1173,790 1174,749 1315,751 1315,754 1317,755 1319,751 1322,751 1322,748 1318,747 1317,695 1339,692 1352,693 1352,767 1350,767 1352,769 1351,787 1178,787 1178,789 1358,789 1358,787 1354,786" aria-label="Territorio 16D" />
+<polygon class="hotspot" data-key="16E" points="1175,692 1175,727 1309,727 1309,692" aria-label="Territorio 16E" />
+<polygon class="hotspot" data-key="16F" points="1174,640 1174,675 1368,675 1368,640" aria-label="Territorio 16F" />
+<polygon class="hotspot" data-key="16G" points="1174,594 1174,626 1363,627 1363,594" aria-label="Territorio 16G" />
+<polygon class="hotspot" data-key="17A" points="976,542 976,574 1104,574 1104,542" aria-label="Territorio 17A" />
+<polygon class="hotspot" data-key="17B" points="1003,588 1004,620 1088,619 1088,588" aria-label="Territorio 17B" />
+<polygon class="hotspot" data-key="17C" points="956,641 956,675 1151,675 1151,641" aria-label="Territorio 17C" />
+<polygon class="hotspot" data-key="17D" points="986,697 986,726 1152,726 1152,697" aria-label="Territorio 17D" />
+<polygon class="hotspot" data-key="17E" points="982,756 982,787 1153,787 1152,756" aria-label="Territorio 17E" />
+<polygon class="hotspot" data-key="17F" points="1021,807 1021,836 1150,836 1150,807" aria-label="Territorio 17F" />
+<polygon class="hotspot" data-key="17G" points="1006,854 1006,891 1148,891 1148,854" aria-label="Territorio 17G" />
+<polygon class="hotspot" data-key="18A" points="992,914 992,944 1149,944 1149,914" aria-label="Territorio 18A" />
+<polygon class="hotspot" data-key="18B" points="951,850 951,1118 986,1118 986,850" aria-label="Territorio 18B" />
+<polygon class="hotspot" data-key="18C" points="1004,982 1004,1142 1030,1142 1031,983" aria-label="Territorio 18C" />
+<polygon class="hotspot" data-key="18D" points="1049,951 1049,1122 1073,1122 1073,951" aria-label="Territorio 18D" />
+<polygon class="hotspot" data-key="18E" points="1090,984 1090,1074 1116,1075 1116,984" aria-label="Territorio 18E" />
+<polygon class="hotspot" data-key="18F" points="1132,950 1132,1088 1154,1088 1155,950" aria-label="Territorio 18F" />
+<polygon class="hotspot" data-key="19A" points="1092,1144 1092,1200 1121,1200 1120,1144" aria-label="Territorio 19A" />
+<polygon class="hotspot" data-key="19B" points="1133,1179 1133,1430 1155,1430 1155,1179" aria-label="Territorio 19B" />
+<polygon class="hotspot" data-key="19C" points="1096,1222 1096,1384 1119,1384 1119,1223" aria-label="Territorio 19C" />
+<polygon class="hotspot" data-key="19D" points="1049,1146 1049,1430 1078,1430 1078,1146" aria-label="Territorio 19D" />
+<polygon class="hotspot" data-key="19E" points="1004,1160 1004,1382 1031,1382 1031,1161" aria-label="Territorio 19E" />
+<polygon class="hotspot" data-key="19F" points="957,1145 957,1431 983,1431 983,1145" aria-label="Territorio 19F" />
+<polygon class="hotspot" data-key="20A" points="887,1144 887,1396 914,1396 914,1144" aria-label="Territorio 20A" />
+<polygon class="hotspot" data-key="20B" points="817,1401 817,1433 915,1433 915,1401" aria-label="Territorio 20B" />
+<polygon class="hotspot" data-key="20C" points="840,1163 840,1358 873,1358 874,1165 873,1163" aria-label="Territorio 20C" />
+<polygon class="hotspot" data-key="20D" points="795,1144 795,1391 825,1391 825,1144" aria-label="Territorio 20D" />
+<polygon class="hotspot" data-key="20E" points="748,1142 748,1385 779,1385 779,1142" aria-label="Territorio 20E" />
+<polygon class="hotspot" data-key="20F" points="704,1143 704,1388 734,1388 734,1143" aria-label="Territorio 20F" />
+<polygon class="hotspot" data-key="20G" points="657,1146 657,1386 689,1386 689,1146" aria-label="Territorio 20G" />
+<polygon class="hotspot" data-key="20H" points="608,1180 608,1392 642,1392 642,1180" aria-label="Territorio 20H" />
+<polygon class="hotspot" data-key="20I" points="605,1402 605,1433 813,1433 813,1402" aria-label="Territorio 20I" />
+<polygon class="hotspot" data-key="21A" points="903,1000 816,1073 833,1093 919,1022" aria-label="Territorio 21A" />
+<polygon class="hotspot" data-key="21B" points="895,954 893,954 808,1024 825,1045 911,975 908,969" aria-label="Territorio 21B" />
+<polygon class="hotspot" data-key="21C" points="898,888 789,986 789,988 809,1009 812,1008 919,911" aria-label="Territorio 21C" />
+<polygon class="hotspot" data-key="21D" points="886,845 758,943 775,966 903,868" aria-label="Territorio 21D" />
+<polygon class="hotspot" data-key="21E" points="858,807 754,892 769,910 771,910 873,826" aria-label="Territorio 21E" />
+<polygon class="hotspot" data-key="21F" points="837,758 727,840 744,864 749,862 855,783" aria-label="Territorio 21F" />
+<polygon class="hotspot" data-key="22A" points="723,848 602,853 603,882 658,878 724,876" aria-label="Territorio 22A" />
+<polygon class="hotspot" data-key="22B" points="604,898 604,932 737,932 737,898" aria-label="Territorio 22B" />
+<polygon class="hotspot" data-key="22C" points="608,955 608,991 751,991 751,955" aria-label="Territorio 22C" />
+<polygon class="hotspot" data-key="22D" points="758,1007 608,1012 609,1043 624,1044 694,1040 759,1039" aria-label="Territorio 22D" />
+<polygon class="hotspot" data-key="22E" points="779,1042 763,1044 759,1046 673,1059 678,1093 785,1075" aria-label="Territorio 22E" />
+<polygon class="hotspot" data-key="23A" points="413,845 413,880 579,880 579,845" aria-label="Territorio 23A" />
+<polygon class="hotspot" data-key="23B" points="401,895 401,926 556,926 556,895" aria-label="Territorio 23B" />
+<polygon class="hotspot" data-key="23C" points="388,943 388,978 580,978 580,943" aria-label="Territorio 23C" />
+<polygon class="hotspot" data-key="23D" points="398,997 398,1029 559,1029 559,997" aria-label="Territorio 23D" />
+<polygon class="hotspot" data-key="23E" points="390,1046 390,1078 577,1078 578,1076 577,1046" aria-label="Territorio 23E" />
+<polygon class="hotspot" data-key="23F" points="386,1096 386,1120 553,1120 553,1096" aria-label="Territorio 23F" />
+<polygon class="hotspot" data-key="24A" points="551,1197 551,1357 579,1357 579,1197" aria-label="Territorio 24A" />
+<polygon class="hotspot" data-key="24B" points="501,1140 501,1354 528,1354 528,1140" aria-label="Territorio 24B" />
+<polygon class="hotspot" data-key="24C" points="451,1142 451,1353 479,1353 479,1143" aria-label="Territorio 24C" />
+<polygon class="hotspot" data-key="24D" points="403,1141 403,1358 429,1358 429,1141" aria-label="Territorio 24D" />
+<polygon class="hotspot" data-key="25A" points="187,1143 187,1186 347,1186 347,1142" aria-label="Territorio 25A" />
+<polygon class="hotspot" data-key="25B" points="207,1200 207,1235 337,1235 337,1200" aria-label="Territorio 25B" />
+<polygon class="hotspot" data-key="25C" points="253,1256 253,1295 384,1296 384,1256" aria-label="Territorio 25C" />
+<polygon class="hotspot" data-key="26A" points="39,1398 39,1426 236,1426 236,1398" aria-label="Territorio 26A" />
+<polygon class="hotspot" data-key="26B" points="35,1353 35,1387 218,1387 218,1353" aria-label="Territorio 26B" />
+<polygon class="hotspot" data-key="26C" points="37,1300 37,1338 216,1338 216,1300" aria-label="Territorio 26C" />
+<polygon class="hotspot" data-key="26D" points="38,1251 38,1288 209,1288 209,1250" aria-label="Territorio 26D" />
+<polygon class="hotspot" data-key="26E" points="33,1196 33,1233 165,1233 165,1196" aria-label="Territorio 26E" />
+<polygon class="hotspot" data-key="26F" points="50,1144 50,1180 155,1180 156,1178 156,1144" aria-label="Territorio 26F" />
+<polygon class="hotspot" data-key="27A" points="38,1096 38,1122 159,1122 159,1095" aria-label="Territorio 27A" />
+<polygon class="hotspot" data-key="27B" points="38,1049 38,1084 159,1084 158,1049" aria-label="Territorio 27B" />
+<polygon class="hotspot" data-key="27C" points="37,994 37,1033 160,1033 160,994" aria-label="Territorio 27C" />
+<polygon class="hotspot" data-key="27D" points="37,943 37,980 159,979 158,943" aria-label="Territorio 27D" />
+<polygon class="hotspot" data-key="27E" points="38,896 38,929 159,929 158,895" aria-label="Territorio 27E" />
+<polygon class="hotspot" data-key="27F" points="36,845 36,882 159,882 159,845" aria-label="Territorio 27F" />
+<polygon class="hotspot" data-key="28A" points="177,1099 177,1124 327,1124 327,1098" aria-label="Territorio 28A" />
+<polygon class="hotspot" data-key="28B" points="183,1050 183,1081 325,1081 325,1050" aria-label="Territorio 28B" />
+<polygon class="hotspot" data-key="28C" points="176,995 176,1030 322,1030 322,995" aria-label="Territorio 28C" />
+<polygon class="hotspot" data-key="28D" points="179,948 179,981 323,981 323,948" aria-label="Territorio 28D" />
+<polygon class="hotspot" data-key="28E" points="178,895 178,931 322,931 322,895" aria-label="Territorio 28E" />
+<polygon class="hotspot" data-key="28F" points="181,846 181,882 321,881 321,846" aria-label="Territorio 28F" />
+<polygon class="hotspot" data-key="29A" points="175,800 175,831 315,831 315,800" aria-label="Territorio 29A" />
+<polygon class="hotspot" data-key="29B" points="184,748 184,781 296,781 296,748" aria-label="Territorio 29B" />
+<polygon class="hotspot" data-key="29C" points="179,698 179,733 281,733 281,698" aria-label="Territorio 29C" />
+<polygon class="hotspot" data-key="29D" points="184,649 184,682 257,682 257,649" aria-label="Territorio 29D" />
+<polygon class="hotspot" data-key="30A" points="40,797 40,830 165,830 165,797" aria-label="Territorio 30A" />
+<polygon class="hotspot" data-key="30B" points="41,746 41,782 159,782 159,746" aria-label="Territorio 30B" />
+<polygon class="hotspot" data-key="30C" points="43,698 43,735 160,735 162,721 160,698" aria-label="Territorio 30C" />
+<polygon class="hotspot" data-key="30D" points="64,649 65,682 158,682 158,649" aria-label="Territorio 30D" />
+<polygon class="hotspot" data-key="31A" points="43,577 43,607 237,607 237,577" aria-label="Territorio 31A" />
+<polygon class="hotspot" data-key="31B" points="43,523 43,556 236,555 235,522" aria-label="Territorio 31B" />
+<polygon class="hotspot" data-key="31C" points="40,466 40,497 218,497 218,466" aria-label="Territorio 31C" />
+<polygon class="hotspot" data-key="32A" points="203,326 200,328 174,328 173,419 46,419 44,449 202,450" aria-label="Territorio 32A" />
+<polygon class="hotspot" data-key="32B" points="45,370 45,400 154,400 154,370" aria-label="Territorio 32B" />
+<polygon class="hotspot" data-key="32C" points="45,323 45,352 153,352 153,323" aria-label="Territorio 32C" />
+<polygon class="hotspot hotspot-2a" data-key="2A" points="362,149 377,149 378,150 378,337 377,338 362,338 361,337 361,150" aria-label="Territorio 2A" />
+</svg></div></div><p class="hint" id="mapHint">201 zonas táctiles trazadas sobre el plano guía. Activa el botón y toca un territorio para abrir su ubicación en Google Maps.</p></section>
+<section class="panel"><b id="detailTitle">Selecciona un territorio</b><p class="hint" id="detailHint">Toca una de las zonas habilitadas del plano o abre el menú ☰ para buscarlo.</p><div id="detailActions"></div></section>
+<section class="panel"><b>Respaldo de notas</b><p class="hint">Exporta tus notas para conservarlas o pasarlas a otro teléfono.</p><div class="row"><button id="export">Exportar respaldo</button><label class="btn secondary">Importar respaldo<input id="import" type="file" accept="application/json" hidden></label></div><div class="status" id="status"></div></section>
+</main>
+<button class="fab" id="addNote" aria-label="Agregar nota" title="Agregar nota">＋</button>
+<div class="drawer" id="drawer"><div class="drawerbox"><div class="drawerhead"><h2 id="drawerTitle">Buscar territorios</h2><button class="secondary" id="closeMenu">Cerrar ✕</button></div><input id="q" type="search" placeholder="Escribe clave o calle"><div class="hint" id="count"></div><div id="list" class="list"></div></div></div>
+<div class="note-modal" id="noteModal"><div class="note-box"><div class="drawerhead"><h2>＋ Agregar nota</h2><button class="secondary" id="closeNote">Cerrar ✕</button></div><label for="noteTerritory">Territorio</label><input id="noteTerritory" list="territoryOptions" placeholder="Escribe la clave, por ejemplo 1A"><datalist id="territoryOptions"></datalist><label for="noteText">Nota personal</label><textarea id="noteText" rows="4" placeholder="Escribe tu nota..."></textarea><div class="row"><button id="saveNote">Guardar nota</button></div><div class="status" id="noteStatus"></div></div></div>
+</section>
+<section class="book-page page-arecas" id="page-arecas" aria-label="Arecas 1 y 2">
+  <div class="arecas-page-wrap">
+    <div class="arecas-heading"><div><div class="eyebrow">SIGUIENTE TERRITORIO</div><h2>Arecas 1 y 2</h2><p>65 territorios · Arecas 1 (34) y Arecas 2 (31)</p></div><div class="arecas-pill">65 zonas</div></div>
+    <div class="arecas-controls"><button id="arecasTouchToggle" type="button" aria-pressed="false">◎ Activar zonas táctiles</button><button id="arecasZoomOut" type="button" aria-label="Alejar">−</button><button id="arecasZoomIn" type="button" aria-label="Acercar">＋</button><button id="arecasZoomFit" type="button">Ajustar</button><button id="arecasShowList" type="button">Buscar territorio</button></div>
+    <div class="arecas-map-viewport" id="arecasViewport"><div class="arecas-map-stage" id="arecasStage">
+      <img src="Plano_Original_Arecas_1_y_2.jpg" alt="Plano original de Arecas 1 y 2" draggable="false">
+      <svg class="arecas-svg" viewBox="0 0 791 1024" preserveAspectRatio="none" aria-label="Zonas táctiles de Arecas 1 y 2"><a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577316%2C-106.370847" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 1A · Pradera del Alamo en Google Maps"><polygon class="arecas-hit" points="38,683 141,683 141,714 62,714 62,845 202,845 202,901 169,901 169,868 38,868"><title>Arecas 1 · 1A · Pradera del Alamo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577004%2C-106.370563" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 1B · Pradera del Alamo/Pradera de Almendro en Google Maps"><polygon class="arecas-hit" points="64,719 98,719 98,840 64,840"><title>Arecas 1 · 1B · Pradera del Alamo/Pradera de Almendro</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576742%2C-106.370206" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 1C · Pradera de Almendro/Pradera de Algodón en Google Maps"><polygon class="arecas-hit" points="101,684 139,684 139,843 101,843"><title>Arecas 1 · 1C · Pradera de Almendro/Pradera de Algodón</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576600%2C-106.369645" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 1D · Pradera de Algodón/Pradera de Nogal en Google Maps"><polygon class="arecas-hit" points="143,684 174,684 174,809 143,809"><title>Arecas 1 · 1D · Pradera de Algodón/Pradera de Nogal</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575802%2C-106.369978" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 1E · Pradera de Cipreses/Pradera de Bugambilia en Google Maps"><polygon class="arecas-hit" points="137,811 312,811 312,839 137,839"><title>Arecas 1 · 1E · Pradera de Cipreses/Pradera de Bugambilia</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575472%2C-106.370252" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 1F · Pradera de Bugambilia/Pradera de Tulipan en Google Maps"><polygon class="arecas-hit" points="137,851 312,851 312,879 137,879"><title>Arecas 1 · 1F · Pradera de Bugambilia/Pradera de Tulipan</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575281%2C-106.370676" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 1G · Pradera de Tulipan en Google Maps"><polygon class="arecas-hit" points="111,888 312,888 312,903 111,903"><title>Arecas 1 · 1G · Pradera de Tulipan</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575919%2C-106.368630" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 2A · Pradera Fresno/Pradera de Cedro Blanco en Google Maps"><polygon class="arecas-hit" points="275,687 311,687 311,799 275,799"><title>Arecas 1 · 2A · Pradera Fresno/Pradera de Cedro Blanco</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575645%2C-106.368244" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 2B · Pradera de Cedro Blanco/Pradera de Bambu en Google Maps"><polygon class="arecas-hit" points="322,687 356,687 356,799 322,799"><title>Arecas 1 · 2B · Pradera de Cedro Blanco/Pradera de Bambu</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575362%2C-106.367912" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 2C · Pradera de Bambu/Pradera de Pino en Google Maps"><polygon class="arecas-hit" points="369,687 403,687 403,799 369,799"><title>Arecas 1 · 2C · Pradera de Bambu/Pradera de Pino</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575047%2C-106.367606" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 2D · Pradera de Pino/Pradera de Amelia en Google Maps"><polygon class="arecas-hit" points="416,687 449,687 449,799 416,799"><title>Arecas 1 · 2D · Pradera de Pino/Pradera de Amelia</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.574818%2C-106.367241" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 2E · Pradera de Amelia/Pradera de Caoba en Google Maps"><polygon class="arecas-hit" points="462,687 496,687 496,799 462,799"><title>Arecas 1 · 2E · Pradera de Amelia/Pradera de Caoba</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.574553%2C-106.366876" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 2F · Pradera de Caoba/Pradera de Margaritas en Google Maps"><polygon class="arecas-hit" points="509,687 544,687 544,799 509,799"><title>Arecas 1 · 2F · Pradera de Caoba/Pradera de Margaritas</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.574923%2C-106.368808" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 3A · Pradera de Cedro Blanco/Pradera de Bambu en Google Maps"><polygon class="arecas-hit" points="323,809 356,809 356,902 323,902"><title>Arecas 1 · 3A · Pradera de Cedro Blanco/Pradera de Bambu</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.573838%2C-106.367457" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 3B · Pradera de Bambu/Pradera de Cipres en Google Maps"><polygon class="arecas-hit" points="370,809 710,809 710,832 392,832 392,902 370,902"><title>Arecas 1 · 3B · Pradera de Bambu/Pradera de Cipres</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.573636%2C-106.366519" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 3C · Pradera de Cipreses/Pradera de Kiwi en Google Maps"><polygon class="arecas-hit" points="556,769 653,769 653,799 556,799"><title>Arecas 1 · 3C · Pradera de Cipreses/Pradera de Kiwi</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.573424%2C-106.365952" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 3D · Pradera de Jazmin/Pradera de Encino en Google Maps"><polygon class="arecas-hit" points="669,719 701,719 701,800 669,800"><title>Arecas 1 · 3D · Pradera de Jazmin/Pradera de Encino</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.573284%2C-106.365498" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 3E · Pradera de Encino en Google Maps"><polygon class="arecas-hit" points="668,682 729,682 729,830 701,830 701,709 668,709"><title>Arecas 1 · 3E · Pradera de Encino</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.574422%2C-106.364195" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 4A · Pradera de Laurel/Pradera de Naranjo en Google Maps"><polygon class="arecas-hit" points="371,480 730,480 730,507 371,507"><title>Arecas 1 · 4A · Pradera de Laurel/Pradera de Naranjo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.574795%2C-106.364429" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 4B · Pradera de Laurel/Pradera de Jazmin en Google Maps"><polygon class="arecas-hit" points="667,509 705,509 705,628 667,628"><title>Arecas 1 · 4B · Pradera de Laurel/Pradera de Jazmin</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.574868%2C-106.365192" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 4C · Pradera de Roble en Google Maps"><polygon class="arecas-hit" points="555,591 652,591 652,623 555,623"><title>Arecas 1 · 4C · Pradera de Roble</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575156%2C-106.364899" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 4D · Pradera de Roble/Pradera de Cerezo en Google Maps"><polygon class="arecas-hit" points="555,550 652,550 652,582 555,582"><title>Arecas 1 · 4D · Pradera de Roble/Pradera de Cerezo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575437%2C-106.364565" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 4E · Pradera de Cerezo/Pradera de Naranjo en Google Maps"><polygon class="arecas-hit" points="555,509 652,509 652,545 555,545"><title>Arecas 1 · 4E · Pradera de Cerezo/Pradera de Naranjo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575318%2C-106.365521" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 5A · Pradera de Caoba/Pradera de Margaritas en Google Maps"><polygon class="arecas-hit" points="508,510 542,510 542,659 508,659"><title>Arecas 1 · 5A · Pradera de Caoba/Pradera de Margaritas</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575571%2C-106.365841" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 5B · Pradera de Amelia/Pradera de Caoba en Google Maps"><polygon class="arecas-hit" points="461,510 496,510 496,659 461,659"><title>Arecas 1 · 5B · Pradera de Amelia/Pradera de Caoba</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575840%2C-106.366171" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 5C · Pradera de Pino/Pradera de Amelia en Google Maps"><polygon class="arecas-hit" points="415,510 449,510 449,659 415,659"><title>Arecas 1 · 5C · Pradera de Pino/Pradera de Amelia</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576144%2C-106.366455" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 5D · Pradera de Bambu/Pradera de Pino en Google Maps"><polygon class="arecas-hit" points="369,510 403,510 403,659 369,659"><title>Arecas 1 · 5D · Pradera de Bambu/Pradera de Pino</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576440%2C-106.366807" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 5E · Pradera de Cedro Blanco/Pradera de Bambu en Google Maps"><polygon class="arecas-hit" points="321,510 355,510 355,659 321,659"><title>Arecas 1 · 5E · Pradera de Cedro Blanco/Pradera de Bambu</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576713%2C-106.367145" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 5F · Pradera Fresno/Pradera de Cedro Blanco en Google Maps"><polygon class="arecas-hit" points="275,510 309,510 309,659 275,659"><title>Arecas 1 · 5F · Pradera Fresno/Pradera de Cedro Blanco</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578550%2C-106.369185" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 6A · Pradera de Naranjo/Pradera de Rosa en Google Maps"><polygon class="arecas-hit" points="38,481 355,481 355,507 38,507"><title>Arecas 1 · 6A · Pradera de Naranjo/Pradera de Rosa</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577654%2C-106.367715" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 6B · Pradera de Naranjo/Pradera de Palma en Google Maps"><polygon class="arecas-hit" points="145,511 264,511 264,541 145,541"><title>Arecas 1 · 6B · Pradera de Naranjo/Pradera de Palma</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577513%2C-106.368418" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 6C · Pradera de Algodón/Pradera de Nogal en Google Maps"><polygon class="arecas-hit" points="144,552 170,552 170,657 144,657"><title>Arecas 1 · 6C · Pradera de Algodón/Pradera de Nogal</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577887%2C-106.368681" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 6D · Pradera de Almendro/Pradera de Algodón en Google Maps"><polygon class="arecas-hit" points="102,510 134,510 134,658 102,658"><title>Arecas 1 · 6D · Pradera de Almendro/Pradera de Algodón</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578335%2C-106.368826" target="_blank" rel="noopener" aria-label="Abrir Arecas 1 · 6E · Pradera de Almendro/Pradera de Rosa en Google Maps"><polygon class="arecas-hit" points="58,510 96,510 96,657 58,657"><title>Arecas 1 · 6E · Pradera de Almendro/Pradera de Rosa</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.579138%2C-106.367351" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 1A · Hoja de Acacia/Hoja de Almendro en Google Maps"><polygon class="arecas-hit" points="91,297 123,297 123,381 291,381 291,403 91,403"><title>Arecas 2 · 1A · Hoja de Acacia/Hoja de Almendro</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578909%2C-106.366987" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 1B · Hoja de Maple/Hoja de Acacia en Google Maps"><polygon class="arecas-hit" points="125,298 157,298 157,377 125,377"><title>Arecas 2 · 1B · Hoja de Maple/Hoja de Acacia</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578650%2C-106.366558" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 1C · Hoja de Olivo/Hoja de Maple en Google Maps"><polygon class="arecas-hit" points="170,298 205,298 205,379 170,379"><title>Arecas 2 · 1C · Hoja de Olivo/Hoja de Maple</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578543%2C-106.365868" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 1D · Paseo del Sur/Hoja de Capulin en Google Maps"><polygon class="arecas-hit" points="214,297 292,297 292,339 214,339"><title>Arecas 2 · 1D · Paseo del Sur/Hoja de Capulin</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578243%2C-106.366277" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 1E · Hoja de Capulin/Hoja de Almendro en Google Maps"><polygon class="arecas-hit" points="214,344 292,344 292,379 214,379"><title>Arecas 2 · 1E · Hoja de Capulin/Hoja de Almendro</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576501%2C-106.364897" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2A · Hoja de Almendro en Google Maps"><polygon class="arecas-hit" points="303,386 640,386 640,403 303,403"><title>Arecas 2 · 2A · Hoja de Almendro</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577839%2C-106.365754" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2B · Pradera de Cerdro Blanco/Hoja de Aguacate en Google Maps"><polygon class="arecas-hit" points="304,298 339,298 339,379 304,379"><title>Arecas 2 · 2B · Pradera de Cerdro Blanco/Hoja de Aguacate</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577577%2C-106.365405" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2C · Hoja de Aguacate/Hoja de Olmo en Google Maps"><polygon class="arecas-hit" points="350,298 384,298 384,379 350,379"><title>Arecas 2 · 2C · Hoja de Aguacate/Hoja de Olmo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577312%2C-106.365079" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2D · Hoja de Olmo/Hoja de Trueno en Google Maps"><polygon class="arecas-hit" points="395,298 429,298 429,379 395,379"><title>Arecas 2 · 2D · Hoja de Olmo/Hoja de Trueno</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577060%2C-106.364733" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2E · Hoja de Trueno/Hoja de Durazno en Google Maps"><polygon class="arecas-hit" points="440,298 474,298 474,379 440,379"><title>Arecas 2 · 2E · Hoja de Trueno/Hoja de Durazno</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576766%2C-106.364400" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2F · Hoja de Durazno/Hoja de Manzano en Google Maps"><polygon class="arecas-hit" points="485,298 519,298 519,379 485,379"><title>Arecas 2 · 2F · Hoja de Durazno/Hoja de Manzano</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576459%2C-106.364081" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2G · Hoja de Manzano/Hoja de Abedul en Google Maps"><polygon class="arecas-hit" points="530,298 565,298 565,379 530,379"><title>Arecas 2 · 2G · Hoja de Manzano/Hoja de Abedul</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.576197%2C-106.363764" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2H · Hoja de Abedul/Hoja de Cedro en Google Maps"><polygon class="arecas-hit" points="575,298 609,298 609,379 575,379"><title>Arecas 2 · 2H · Hoja de Abedul/Hoja de Cedro</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.575958%2C-106.363443" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 2I · Hoja de Cedro en Google Maps"><polygon class="arecas-hit" points="617,298 641,298 641,379 617,379"><title>Arecas 2 · 2I · Hoja de Cedro</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577023%2C-106.362186" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 3A · Hoja de Cedro en Google Maps"><polygon class="arecas-hit" points="615,129 637,129 637,282 615,282"><title>Arecas 2 · 3A · Hoja de Cedro</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577047%2C-106.363173" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 3B · Hoja de Pirul/Hoja de Palo Verde en Google Maps"><polygon class="arecas-hit" points="480,216 605,216 605,249 480,249"><title>Arecas 2 · 3B · Hoja de Pirul/Hoja de Palo Verde</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.577837%2C-106.363313" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 3C · Hoja de Trueno/Hoja de Durazno en Google Maps"><polygon class="arecas-hit" points="437,142 474,142 474,282 437,282"><title>Arecas 2 · 3C · Hoja de Trueno/Hoja de Durazno</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578125%2C-106.363605" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 3D · Hoja de Olmo/Hoja de Trueno en Google Maps"><polygon class="arecas-hit" points="392,142 430,142 430,282 392,282"><title>Arecas 2 · 3D · Hoja de Olmo/Hoja de Trueno</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578386%2C-106.363988" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 3E · Hoja de Aguacate/Hoja de Olmo en Google Maps"><polygon class="arecas-hit" points="347,142 384,142 384,282 347,282"><title>Arecas 2 · 3E · Hoja de Aguacate/Hoja de Olmo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578919%2C-106.364572" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 3F · Pradera de Cerdro Blanco/Hoja de Aguacate en Google Maps"><polygon class="arecas-hit" points="302,142 339,142 339,282 302,282"><title>Arecas 2 · 3F · Pradera de Cerdro Blanco/Hoja de Aguacate</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.578777%2C-106.363162" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 4A · Hoja de Eucalipto/Hoja de Mora en Google Maps"><polygon class="arecas-hit" points="300,101 543,101 543,133 300,133"><title>Arecas 2 · 4A · Hoja de Eucalipto/Hoja de Mora</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.579085%2C-106.362806" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 4B · Hoja de Mora/Hoja de Cerezo en Google Maps"><polygon class="arecas-hit" points="301,61 543,61 543,97 301,97"><title>Arecas 2 · 4B · Hoja de Mora/Hoja de Cerezo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.579325%2C-106.362449" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 4C · Hoja de Cerezo en Google Maps"><polygon class="arecas-hit" points="300,35 543,35 543,59 300,59"><title>Arecas 2 · 4C · Hoja de Cerezo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.580696%2C-106.364034" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 4D · Hoja de Cerezo en Google Maps"><polygon class="arecas-hit" points="91,35 294,35 294,59 91,59"><title>Arecas 2 · 4D · Hoja de Cerezo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.580379%2C-106.364341" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 4E · Hoja de Mora/Hoja de Cerezo en Google Maps"><polygon class="arecas-hit" points="121,61 294,61 294,97 121,97"><title>Arecas 2 · 4E · Hoja de Mora/Hoja de Cerezo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.580098%2C-106.364671" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 4F · Hoja de Eucalipto/Hoja de Mora en Google Maps"><polygon class="arecas-hit" points="121,101 294,101 294,133 121,133"><title>Arecas 2 · 4F · Hoja de Eucalipto/Hoja de Mora</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.580756%2C-106.365166" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 4G · Hoja de Acacia en Google Maps"><polygon class="arecas-hit" points="92,62 117,62 117,133 92,133"><title>Arecas 2 · 4G · Hoja de Acacia</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.580181%2C-106.365950" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 5A · Hoja de Acacia en Google Maps"><polygon class="arecas-hit" points="91,143 117,143 117,282 91,282"><title>Arecas 2 · 5A · Hoja de Acacia</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.579871%2C-106.365683" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 5B · Hoja de Acacia/Hoja de Maple en Google Maps"><polygon class="arecas-hit" points="121,143 157,143 157,282 121,282"><title>Arecas 2 · 5B · Hoja de Acacia/Hoja de Maple</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.579559%2C-106.365377" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 5C · Hoja de Maple/Hoja de Olivo en Google Maps"><polygon class="arecas-hit" points="169,143 202,143 202,282 169,282"><title>Arecas 2 · 5C · Hoja de Maple/Hoja de Olivo</title></polygon></a>
+<a class="arecas-link" href="https://www.google.com/maps/search/?api=1&query=31.579268%2C-106.364997" target="_blank" rel="noopener" aria-label="Abrir Arecas 2 · 5D · Hoja de Olivo/Hoja de Roble en Google Maps"><polygon class="arecas-hit" points="214,143 248,143 248,282 214,282"><title>Arecas 2 · 5D · Hoja de Olivo/Hoja de Roble</title></polygon></a></svg>
+    </div></div>
+    <p class="arecas-hint">Activa «Zonas táctiles» y después toca un territorio para abrir su coordenada en Google Maps. Usa + y − para acercar; desliza el plano cuando esté ampliado.</p>
+    <div class="arecas-list-panel" id="arecasListPanel">
+      <div class="arecas-list-head"><h3>Buscar territorio</h3><span id="arecasCount">65 territorios</span></div>
+      <input id="arecasSearch" type="search" placeholder="Busca por clave o calle…" autocomplete="off">
+      <div id="arecasResults" class="arecas-results"></div>
+    </div>
+  </div>
+</section>
+<section class="book-page page-coming" id="page-cerradas-sur" aria-label="Cerradas del Sur">
+  <div class="coming-card"><div class="coming-mark">02</div><div class="eyebrow">PRÓXIMO TERRITORIO</div><h2>Cerradas del Sur</h2><p>Esta página queda preparada para incorporar el plano original, el plano guía y su archivo de coordenadas cuando los compartas.</p><span class="coming-status">Pendiente de archivos</span></div>
+</section>
+<section class="book-page page-coming" id="page-cerradas-san-pedro" aria-label="Cerradas San Pedro">
+  <div class="coming-card"><div class="coming-mark">03</div><div class="eyebrow">PRÓXIMO TERRITORIO</div><h2>Cerradas San Pedro</h2><p>Esta página queda preparada para incorporar su propio plano y sus territorios sin mezclarlos con Arecas ni Parajes del Sur.</p><span class="coming-status">Pendiente de archivos</span></div>
+</section></div>
+<script>
+const DATA=[{"key":"1A","street":"Altagracia","lat":31.594426,"lon":-106.378941},{"key":"1B","street":"Altagracia","lat":31.594217,"lon":-106.379173},{"key":"1C","street":"Altagracia","lat":31.593854,"lon":-106.378943},{"key":"1D","street":"Altagracia","lat":31.593822,"lon":-106.379045},{"key":"2A","street":"Concordia","lat":31.592029,"lon":-106.378527},{"key":"2B","street":"Concordia","lat":31.59289,"lon":-106.376963},{"key":"2C","street":"Concordia / Catamarca","lat":31.592655,"lon":-106.377414},{"key":"2D","street":"Concordia /Paso de Patria","lat":31.591971,"lon":-106.377803},{"key":"2E","street":"Paso de Patria / Córdova","lat":31.591524,"lon":-106.377819},{"key":"2F","street":"Córdoba / Santa Cruz","lat":31.591092,"lon":-106.377827},{"key":"2G","street":"Santa Cruz/Rio Cuarto","lat":31.590379,"lon":-106.377827},{"key":"3A","street":"Paso de Patria / Córdova","lat":31.591375,"lon":-106.379597},{"key":"3B","street":"Cordova/Santa Cruz","lat":31.590964,"lon":-106.379769},{"key":"3C","street":"Santa Cruz/Rio Cuarto","lat":31.590562,"lon":-106.379764},{"key":"4A","street":"Formosa","lat":31.589709,"lon":-106.378863},{"key":"4B","street":"Formosa/Rio Negro","lat":31.589792,"lon":-106.378933},{"key":"4C","street":"Río Negro/La Pampa","lat":31.589792,"lon":-106.378933},{"key":"4D","street":"La Pampa/Puerto Iguazú","lat":31.589711,"lon":-106.379925},{"key":"4E","street":"La Pampa/Puerto Iguazú","lat":31.589014,"lon":-106.379738},{"key":"4F","street":"Puerto Iguazú/Mar de Ajo","lat":31.589734,"lon":-106.38041},{"key":"4G","street":"Puerto Iguazú/Mar de Ajo","lat":31.588805,"lon":-106.38016},{"key":"4H","street":"Mar de Ajo/Villa Vicencio","lat":31.589709,"lon":-106.380901},{"key":"4I","street":"Mar de Ajo/Villa Vicencio","lat":31.588574,"lon":-106.380561},{"key":"5A","street":"Mar de Ajo/Villa Vicencio","lat":31.587474,"lon":-106.379258},{"key":"5B","street":"Puerto Iguazú/Mar de Ajo","lat":31.587809,"lon":-106.378996},{"key":"5C","street":"La Pampa/Puerto Iguazú","lat":31.588173,"lon":-106.378763},{"key":"5D","street":"Río Negro/La Pampa","lat":31.588548,"lon":-106.378524},{"key":"5E","street":"Formosa/Rio Negro","lat":31.588982,"lon":-106.378417},{"key":"5F","street":"Formosa","lat":31.588978,"lon":-106.378191},{"key":"6A","street":"Olavarría/Rio Cuarto","lat":31.589344,"lon":-106.377137},{"key":"6B","street":"Río Cuarto/Santa Cruz","lat":31.589609,"lon":-106.376794},{"key":"6C","street":"Santa Cruz/Cordova","lat":31.589847,"lon":-106.376371},{"key":"6D","street":"Córdova/Paso de Patria","lat":31.590116,"lon":-106.376043},{"key":"6E","street":"Paso de Patria/Puerto Argentino","lat":31.590454,"lon":-106.375689},{"key":"6F","street":"Puerto Argentino/Santa Rosa","lat":31.590724,"lon":-106.375303},{"key":"6G","street":"Santa Rosa","lat":31.591021,"lon":-106.374842},{"key":"7A","street":"Puerto Argentino","lat":31.58901,"lon":-106.373253},{"key":"7B","street":"Puerto Argentino/Paso de Patria","lat":31.589481,"lon":-106.373918},{"key":"7C","street":"Paso de Patria/Córdova","lat":31.589166,"lon":-106.374251},{"key":"7D","street":"Córdova/Santa Cruz","lat":31.588869,"lon":-106.37461},{"key":"7E","street":"Santa Cruz/Rio Cuarto","lat":31.588494,"lon":-106.374884},{"key":"7F","street":"Rio Cuarto/Olavarría","lat":31.588229,"lon":-106.375259},{"key":"7G","street":"Olavarría","lat":31.587475,"lon":-106.375023},{"key":"7H","street":"Rio Cuarto/Olavarría","lat":31.587242,"lon":-106.374082},{"key":"7I","street":"Santa Cruz/Rio Cuarto","lat":31.587582,"lon":-106.373758},{"key":"7J","street":"Córdova/Santa Cruz","lat":31.58783,"lon":-106.373413},{"key":"7K","street":"Paso de Patria/Córdova","lat":31.588108,"lon":-106.373057},{"key":"7L","street":"Puerto Argentino/Paso de Patria","lat":31.588402,"lon":-106.372696},{"key":"8A","street":"Puerto Argentino","lat":31.587271,"lon":-106.371242},{"key":"8B","street":"Paso de Patria/Puerto Argentino","lat":31.58705,"lon":-106.371677},{"key":"8C","street":"Córdova/Paso de Patria","lat":31.586706,"lon":-106.371921},{"key":"8D","street":"Santa Cruz/Cordova","lat":31.586403,"lon":-106.372248},{"key":"8E","street":"Río Cuarto/Santa Cruz","lat":31.586103,"lon":-106.372606},{"key":"8F","street":"Olavarría/Rio Cuarto","lat":31.585856,"lon":-106.372981},{"key":"8G","street":"Olavarría","lat":31.585595,"lon":-106.372815},{"key":"9A","street":"La Serena","lat":31.58389,"lon":-106.371475},{"key":"9B","street":"La Serena/Rio Frio","lat":31.584195,"lon":-106.371169},{"key":"9C","street":"La Serena","lat":31.584698,"lon":-106.37179},{"key":"9D","street":"Río Frío/La Serena","lat":31.58461,"lon":-106.370955},{"key":"9E","street":"Río Frío","lat":31.584902,"lon":-106.370603},{"key":"9F","street":"Trujillo/Rio Frio","lat":31.585221,"lon":-106.370276},{"key":"9G","street":"Trujillo","lat":31.585484,"lon":-106.36994},{"key":"9H","street":"Trujillo/Puerto Argentino","lat":31.585794,"lon":-106.369626},{"key":"9I","street":"Puerto Argentino","lat":31.585976,"lon":-106.369723},{"key":"10A","street":"Puerto Argentino","lat":31.584552,"lon":-106.367953},{"key":"10B","street":"Río Bamba/Puerto Argentino","lat":31.584242,"lon":-106.368343},{"key":"10C","street":"Río Bamba","lat":31.583867,"lon":-106.368588},{"key":"10D","street":"Porto Viejo/Rio Bamba","lat":31.583644,"lon":-106.369001},{"key":"10E","street":"Porto Viejo","lat":31.583364,"lon":-106.369381},{"key":"10F","street":"Curitiba/Puerto Viejo","lat":31.583079,"lon":-106.369725},{"key":"10G","street":"Curitiba","lat":31.582788,"lon":-106.37007},{"key":"10H","street":"Curitiba","lat":31.582918,"lon":-106.370357},{"key":"10I","street":"Neiva","lat":31.583071,"lon":-106.368385},{"key":"11A","street":"Porto Alegre/Montevideo","lat":31.581774,"lon":-106.370836},{"key":"11B","street":"Montevideo","lat":31.582046,"lon":-106.371202},{"key":"11C","street":"Montevideo/Rivadavia","lat":31.582403,"lon":-106.371407},{"key":"11D","street":"Rivadavia/Pergamino","lat":31.582492,"lon":-106.372292},{"key":"11E","street":"Pergamino","lat":31.582889,"lon":-106.372459},{"key":"11F","street":"Quito/Rivadavia","lat":31.582031,"lon":-106.372847},{"key":"11G","street":"Quito","lat":31.581605,"lon":-106.372921},{"key":"11H","street":"Porto Alegre","lat":31.581217,"lon":-106.372863},{"key":"12A","street":"Campo Grande/Cali","lat":31.580604,"lon":-106.374319},{"key":"12B","street":"Cali/Lima","lat":31.580319,"lon":-106.373971},{"key":"12C","street":"Lima/Madellin","lat":31.580016,"lon":-106.373642},{"key":"12D","street":"Madellin/Neiva","lat":31.579724,"lon":-106.373304},{"key":"12E","street":"Porto Alegre/Neiva","lat":31.581123,"lon":-106.371405},{"key":"12F","street":"Neiva","lat":31.580315,"lon":-106.371772},{"key":"13A","street":"Neiva","lat":31.578113,"lon":-106.374483},{"key":"13B","street":"Madellin/Neiva","lat":31.578401,"lon":-106.374726},{"key":"13C","street":"Lima/Madellin","lat":31.578636,"lon":-106.375051},{"key":"13D","street":"Cali/Lima","lat":31.57882,"lon":-106.375438},{"key":"13E","street":"Pje. Del Sur/Cali","lat":31.579131,"lon":-106.375674},{"key":"13F","street":"Campo Grande/Pje. Del Sur","lat":31.579275,"lon":-106.37613},{"key":"14A","street":"Campo grande","lat":31.579798,"lon":-106.376218},{"key":"14B","street":"Tierra de Fuego 1320","lat":31.580059,"lon":-106.376552},{"key":"14C","street":"Tierra de Fuego 1320","lat":31.580321,"lon":-106.376841},{"key":"14D","street":"Tierra de Fuego 1310","lat":31.580563,"lon":-106.377188},{"key":"14E","street":"Tierra de Fuego 1310","lat":31.580774,"lon":-106.377495},{"key":"14F","street":"Tierra de Fuego 1220","lat":31.580989,"lon":-106.377775},{"key":"14G","street":"Tierra de Fuego 1220","lat":31.581166,"lon":-106.378136},{"key":"14H","street":"Tierra de Fuego 1210","lat":31.581416,"lon":-106.378447},{"key":"14I","street":"Tierra de Fuego 1210","lat":31.581627,"lon":-106.378825},{"key":"15A","street":"Pereira","lat":31.58293,"lon":-106.377289},{"key":"15B","street":"Pereira","lat":31.582649,"lon":-106.376937},{"key":"15C","street":"Guayaquil/Pereira","lat":31.582861,"lon":-106.376574},{"key":"15D","street":"Guayaquil","lat":31.582026,"lon":-106.376211},{"key":"15E","street":"Brasilia/Guayaquil","lat":31.581754,"lon":-106.375877},{"key":"15F","street":"Maracaibo/Brasilia","lat":31.581435,"lon":-106.375611},{"key":"15G","street":"Maracaibo","lat":31.581409,"lon":-106.375217},{"key":"15H","street":"Maracaibo","lat":31.581142,"lon":-106.375174},{"key":"16A","street":"Rivadavia","lat":31.58295,"lon":-106.375636},{"key":"16B","street":"Rivadavia","lat":31.583292,"lon":-106.375382},{"key":"16C","street":"Pergamino","lat":31.583667,"lon":-106.375147},{"key":"16D","street":"Cajamarca","lat":31.584045,"lon":-106.374892},{"key":"16E","street":"Arequipa","lat":31.584388,"lon":-106.374627},{"key":"16F","street":"Valparaíso","lat":31.584685,"lon":-106.374301},{"key":"16G","street":"Villa Vicencio","lat":31.584653,"lon":-106.374092},{"key":"17A","street":"Valdivia","lat":31.586305,"lon":-106.375383},{"key":"17B","street":"Villa Vicencio/Valdavia","lat":31.586134,"lon":-106.375869},{"key":"17C","street":"Villa Vicencio / Valparaíso","lat":31.585843,"lon":-106.376222},{"key":"17D","street":"Arequipa/Valparaiso","lat":31.585488,"lon":-106.376502},{"key":"17E","street":"Cajamarca/ Arequipa","lat":31.585132,"lon":-106.376779},{"key":"17F","street":"Pergamino / Cajamarca","lat":31.585045,"lon":-106.37703},{"key":"17G","street":"Rivadavia/Perjamino","lat":31.584631,"lon":-106.376969},{"key":"18A","street":"Rivadavia","lat":31.584386,"lon":-106.377367},{"key":"18B","street":"Tierra de Fuego 11311","lat":31.584457,"lon":-106.378752},{"key":"18C","street":"Tierra de Fuego 11317","lat":31.584121,"lon":-106.378551},{"key":"18D","street":"Tierra de Fuego 11511","lat":31.58387,"lon":-106.37829},{"key":"18E","street":"Tierra de Fuego 11513","lat":31.583558,"lon":-106.378033},{"key":"18F","street":"Tierra de Fuego 11513","lat":31.583378,"lon":-106.377649},{"key":"19A","street":"Paseo de los Manzanos","lat":31.582812,"lon":-106.378829},{"key":"19B","street":"Paseo de los Manzanos","lat":31.582156,"lon":-106.379059},{"key":"19C","street":"Paseo de los Manzanos","lat":31.582298,"lon":-106.379467},{"key":"19D","street":"Paseo de los Castaños","lat":31.58248,"lon":-106.379848},{"key":"19E","street":"Paseo de los Castaños","lat":31.582759,"lon":-106.380119},{"key":"19F","street":"Paseo de los Castaños/Mar Azul","lat":31.583068,"lon":-106.380387},{"key":"20A","street":"Tierra de Fuego/Mar AZul","lat":31.583424,"lon":-106.380721},{"key":"20B","street":"Neuquén","lat":31.583106,"lon":-106.381791},{"key":"20C","street":"Neuquén","lat":31.58374,"lon":-106.38093},{"key":"20D","street":"Neuquén","lat":31.583975,"lon":-106.381275},{"key":"20E","street":"Neuquén/Rosario","lat":31.584237,"lon":-106.381593},{"key":"20F","street":"Rosario/Entre Rios","lat":31.584531,"lon":-106.381969},{"key":"20G","street":"Entre Rios/De la Costa","lat":31.584802,"lon":-106.382329},{"key":"20H","street":"De la Costa","lat":31.585054,"lon":-106.382712},{"key":"20I","street":"Neuquén","lat":31.584101,"lon":-106.382974},{"key":"21A","street":"Tierra de Fuego/Mar AZul","lat":31.584639,"lon":-106.379999},{"key":"21B","street":"Santiago del Estero/Villa Gessell","lat":31.584969,"lon":-106.379737},{"key":"21C","street":"Villa Gessell","lat":31.58535,"lon":-106.37943},{"key":"21D","street":"villa Gessell/Barrancas","lat":31.585711,"lon":-106.379245},{"key":"21E","street":"Barrancas","lat":31.586118,"lon":-106.379128},{"key":"21F","street":"Barrancas/Villa Vicencio","lat":31.586518,"lon":-106.378948},{"key":"22A","street":"Tres Arroyos/Villa Vicencio","lat":31.587071,"lon":-106.380166},{"key":"22B","street":"Tres Arroyos","lat":31.586739,"lon":-106.380523},{"key":"22C","street":"El Dorado/Tres Arrollos","lat":31.586391,"lon":-106.380759},{"key":"22D","street":"El Dorado","lat":31.586079,"lon":-106.381056},{"key":"22E","street":"Santiago del Estero/El Dorado","lat":31.58559,"lon":-106.381145},{"key":"23A","street":"villa vicencio/La Noria","lat":31.58835,"lon":-106.381101},{"key":"23B","street":"La Noria/Los Naranjos","lat":31.58812,"lon":-106.38148},{"key":"23C","street":"Los Cedros","lat":31.587839,"lon":-106.381822},{"key":"23D","street":"Los Cedros","lat":31.587568,"lon":-106.38219},{"key":"23E","street":"Los Cedros / B. Blanca","lat":31.587316,"lon":-106.382517},{"key":"23F","street":"B.Blanca","lat":31.586939,"lon":-106.382791},{"key":"24A","street":"Laguna Blanca","lat":31.585856,"lon":-106.38327},{"key":"24B","street":"Laguna Blanca/Miramar","lat":31.586144,"lon":-106.383659},{"key":"24C","street":"Miramar","lat":31.586415,"lon":-106.383997},{"key":"24D","street":"Miramar/B.Blanca","lat":31.586665,"lon":-106.384392},{"key":"25A","street":"Tierra de Fuego/Los Laureles","lat":31.587931,"lon":-106.384586},{"key":"25B","street":"Los Laureles","lat":31.587643,"lon":-106.384839},{"key":"25C","street":"Los Laureles","lat":31.587262,"lon":-106.385019},{"key":"26A","street":"Los Robles","lat":31.587481,"lon":-106.387022},{"key":"26B","street":"Los Almendros/Los Robles","lat":31.587712,"lon":-106.386715},{"key":"26C","street":"Los Almendros","lat":31.588066,"lon":-106.386548},{"key":"26D","street":"Los Olivos/Los Almendros","lat":31.588331,"lon":-106.386309},{"key":"26E","street":"Los Olivos","lat":31.58865,"lon":-106.386072},{"key":"26F","street":"Tierra de Fuego/Los Olivos","lat":31.589052,"lon":-106.385892},{"key":"27A","street":"Los Ciruelos","lat":31.589369,"lon":-106.385617},{"key":"27B","street":"Los Ciruelos","lat":31.589641,"lon":-106.385252},{"key":"27C","street":"Los Sauces/Los Ciruelos","lat":31.589924,"lon":-106.384965},{"key":"27D","street":"Los Sauces","lat":31.590239,"lon":-106.384664},{"key":"27E","street":"Las Alamedas/Los Sauces","lat":31.590497,"lon":-106.384281},{"key":"27F","street":"Las Alamedas/Villa Vicencio","lat":31.590756,"lon":-106.38394},{"key":"28A","street":"Los Fresnos","lat":31.588346,"lon":-106.38447},{"key":"28B","street":"Los Fresnos","lat":31.588567,"lon":-106.384038},{"key":"28C","street":"Los Cedros/Los Fresnos","lat":31.588867,"lon":-106.383725},{"key":"28D","street":"Los Naranjos/Los Cedros","lat":31.589159,"lon":-106.383395},{"key":"28E","street":"Los Sauces/Los Naranjos","lat":31.589522,"lon":-106.383078},{"key":"28F","street":"Los Sauces/Villa ciencio","lat":31.589809,"lon":-106.382817},{"key":"29A","street":"Las Moreras","lat":31.590055,"lon":-106.382412},{"key":"29B","street":"Las Moreras","lat":31.590414,"lon":-106.382223},{"key":"29C","street":"Del Lago/Las Moreras","lat":31.590718,"lon":-106.381936},{"key":"29D","street":"Rio Cuarto/Del Lago","lat":31.591088,"lon":-106.381744},{"key":"30A","street":"Del Lago","lat":31.591016,"lon":-106.383594},{"key":"30B","street":"Del Lago","lat":31.591353,"lon":-106.383332},{"key":"30C","street":"Del Arrollo/Del Lago","lat":31.59163,"lon":-106.382987},{"key":"30D","street":"Del Arrollo","lat":31.591904,"lon":-106.382703},{"key":"31A","street":"Santa Cruz","lat":31.592028,"lon":-106.381947},{"key":"31B","street":"Cordova/Santa Cruz","lat":31.592317,"lon":-106.381591},{"key":"31C","street":"Paso de Patria / Córdova","lat":31.59257,"lon":-106.381171},{"key":"32A","street":"Parana/Punta Arena","lat":31.592794,"lon":-106.380674},{"key":"32B","street":"La Rioja/Parana","lat":31.593424,"lon":-106.380662},{"key":"32C","street":"Punta Arenas/La Rioja","lat":31.593835,"lon":-106.380429}];let selected=null;const $=id=>document.getElementById(id);const STORE='parajes_sur_v2_data';let state={notes:{},pins:[]};try{state=JSON.parse(localStorage.getItem(STORE))||state}catch(e){}function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));$('status').textContent='Cambios guardados en este navegador.'}catch(e){$('status').textContent='No se pudo guardar localmente. Exporta un respaldo.'}}
+function maps(d){return d.lat!=null?`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.street+', Parajes del Sur, Ciudad Juárez, Chihuahua, México')}`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(q=''){let a=DATA.filter(d=>(d.key+' '+d.street).toLowerCase().includes(q.toLowerCase()));$('count').textContent=`${a.length} de ${DATA.length} territorios`; $('list').innerHTML=a.map(d=>`<div class="territory"><strong>${d.key}</strong><span>${esc(d.street)}<small>${state.notes[d.key]?'Tiene nota guardada · ':''}${d.lat!=null?'GPS disponible':'Sin GPS'}</small><span class="actions"><a class="maplink" href="${maps(d)}" target="_blank" rel="noopener">Abrir Maps</a><button class="notebtn secondary" data-key="${d.key}">Nota</button></span></span></div>`).join('');document.querySelectorAll('.notebtn').forEach(b=>b.onclick=()=>{$('drawer').classList.remove('open');openNote(b.dataset.key)})}
+function select(k){selected=DATA.find(d=>d.key===k);if(!selected)return;$('detailTitle').textContent='Territorio '+k;$('detailHint').textContent='Calle: '+selected.street;$('detailActions').innerHTML=`<a class="btn" href="${maps(selected)}" target="_blank" rel="noopener">Abrir ubicación en Google Maps</a>`}
+function openNote(k=''){ $('noteTerritory').value=k;$('noteText').value=k?(state.notes[k]||''):'';$('noteStatus').textContent='';$('noteModal').classList.add('open');if(k)select(k)}
+function getVisibleBookPage(){const t=document.getElementById('bookTrack');return Math.round(t.scrollLeft/Math.max(1,t.clientWidth));}
+function renderBookMenu(query=''){
+ const page=getVisibleBookPage(),term=String(query||'').trim().toLocaleLowerCase('es');
+ const title=$('drawerTitle'),count=$('count'),list=$('list'),input=$('q');
+ if(page===0){
+  title.textContent='Parajes del Sur · territorios';
+  input.placeholder='Buscar clave o calle de Parajes del Sur';
+  render(query);
+  return;
+ }
+ if(page===1){
+  const rows=window.ARECAS_MENU_DATA||[];
+  title.textContent='Arecas 1 y 2 · territorios';
+  input.placeholder='Buscar clave o calle de Arecas';
+  const found=rows.filter(d=>(d.section+' '+d.key+' '+d.street).toLocaleLowerCase('es').includes(term));
+  count.textContent=`${found.length} de ${rows.length} territorios`;
+  list.innerHTML=found.map(d=>{
+   const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.lat+','+d.lon)}`;
+   return `<div class="territory"><strong>${esc(d.section.replace('Arecas ','A'))} · ${esc(d.key)}</strong><span>${esc(d.street)}<small>${esc(d.section)} · GPS disponible</small><span class="actions"><a class="maplink" href="${url}" target="_blank" rel="noopener">Abrir Maps</a></span></span></div>`;
+  }).join('')||'<div class="empty">No se encontraron territorios de Arecas.</div>';
+  return;
+ }
+ const names=['Parajes del Sur','Arecas 1 y 2','Cerradas del Sur','Cerradas San Pedro'];
+ title.textContent=names[page]||'Territorios';
+ input.placeholder='Buscar territorios';
+ count.textContent='Esta sección todavía no tiene territorios cargados.';
+ list.innerHTML='<div class="empty">Los territorios aparecerán aquí cuando agreguemos el plano y sus coordenadas.</div>';
+}
+$('q').oninput=e=>renderBookMenu(e.target.value);
+$('menuBtn').onclick=()=>{$('drawer').classList.add('open');renderBookMenu('');$('q').focus()};
+$('closeMenu').onclick=()=>$('drawer').classList.remove('open');
+$('drawer').addEventListener('click',e=>{if(e.target===$('drawer'))$('drawer').classList.remove('open')});$('addNote').onclick=()=>openNote(selected?.key||'');$('closeNote').onclick=()=> $('noteModal').classList.remove('open');$('noteModal').addEventListener('click',e=>{if(e.target===$('noteModal'))$('noteModal').classList.remove('open')});$('saveNote').onclick=()=>{let k=$('noteTerritory').value.trim().toUpperCase(),d=DATA.find(x=>x.key===k);if(!d){$('noteStatus').textContent='Escribe una clave válida, por ejemplo 1A.';return}state.notes[k]=$('noteText').value.trim();persist();$('noteStatus').textContent='Nota guardada para '+k+'.';select(k);render($('q').value)};
+function openHotspot(e){const h=e.target.closest ? e.target.closest('.hotspot') : null;if(!h||!stage.classList.contains('touch-on'))return;const d=DATA.find(x=>x.key===h.getAttribute('data-key'));if(!d)return;e.preventDefault();e.stopPropagation();select(d.key);window.open(maps(d),'_blank','noopener,noreferrer');}
+$('hotspots').addEventListener('click',openHotspot,true);
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo_parajes_sur.json';a.click();URL.revokeObjectURL(a.href)};$('import').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!v.notes||!Array.isArray(v.pins))throw Error();state=v;persist();render($('q').value);$('noteStatus').textContent='Respaldo importado.'}catch(err){$('status').textContent='No se pudo leer ese respaldo.'}};
+$('territoryOptions').innerHTML=DATA.map(d=>`<option value="${d.key}">${esc(d.street)}</option>`).join('');
+let zoomLevel=1;const stage=$('mapstage'),wrap=$('mapwrap'),touchBtn=$('touchToggle');
+function setZoom(z,anchorX=null,anchorY=null){
+ const oldW=stage.getBoundingClientRect().width,oldH=stage.getBoundingClientRect().height;
+ const cx=anchorX===null?wrap.clientWidth/2:anchorX,cy=anchorY===null?wrap.clientHeight/2:anchorY;
+ const relX=(wrap.scrollLeft+cx)/Math.max(1,oldW),relY=(wrap.scrollTop+cy)/Math.max(1,oldH);
+ zoomLevel=Math.max(1,Math.min(5,z));stage.style.width=(zoomLevel*100)+'%';
+ requestAnimationFrame(()=>{const nw=stage.getBoundingClientRect().width,nh=stage.getBoundingClientRect().height;wrap.scrollLeft=Math.max(0,relX*nw-cx);wrap.scrollTop=Math.max(0,relY*nh-cy)});
+ $('zoomOut').disabled=zoomLevel<=1;$('zoomIn').disabled=zoomLevel>=5;
+}
+$('zoomIn').onclick=()=>setZoom(zoomLevel+0.25);
+$('zoomOut').onclick=()=>setZoom(zoomLevel-0.25);
+$('zoomReset').onclick=()=>{setZoom(1);requestAnimationFrame(()=>wrap.scrollTo({left:0,top:0,behavior:'smooth'}))};
+// Gestos táctiles: pellizcar para acercar/alejar y arrastrar el plano ampliado.
+const activePointers=new Map();let pinchStart=null,dragStart=null;
+function pointDistance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+wrap.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ const r=wrap.getBoundingClientRect();activePointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
+ // No capturar el puntero en el contenedor: hacerlo impide que el clic llegue al poligono SVG.
+ if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart={distance:pointDistance(pts[0],pts[1]),zoom:zoomLevel};dragStart=null}
+ else if(activePointers.size===1&&zoomLevel>1){dragStart={x:e.clientX,y:e.clientY,left:wrap.scrollLeft,top:wrap.scrollTop}}
+},{passive:true});
+wrap.addEventListener('pointermove',e=>{
+ if(!activePointers.has(e.pointerId))return;
+ const r=wrap.getBoundingClientRect();activePointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
+ if(activePointers.size===2&&pinchStart){const pts=[...activePointers.values()],dist=pointDistance(pts[0],pts[1]);e.preventDefault();setZoom(pinchStart.zoom*dist/Math.max(1,pinchStart.distance),(pts[0].x+pts[1].x)/2,(pts[0].y+pts[1].y)/2)}
+ else if(activePointers.size===1&&dragStart&&zoomLevel>1){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;if(Math.abs(dx)+Math.abs(dy)>3){e.preventDefault();wrap.scrollLeft=dragStart.left-dx;wrap.scrollTop=dragStart.top-dy}}
+},{passive:false});
+function endPointer(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=null;if(activePointers.size===0)dragStart=null}
+wrap.addEventListener('pointerup',endPointer);wrap.addEventListener('pointercancel',endPointer);wrap.addEventListener('lostpointercapture',endPointer);
+wrap.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();const r=wrap.getBoundingClientRect();setZoom(zoomLevel+(e.deltaY<0?0.15:-0.15),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
+touchBtn.onclick=()=>{const on=stage.classList.toggle('touch-on');touchBtn.classList.toggle('active',on);touchBtn.textContent=on?'✓ Zonas táctiles activas':'◎ Activar zonas táctiles';$('mapHint').textContent=on?'Toca cualquiera de los 201 territorios para abrir su ubicación en Google Maps.':'Activa «Zonas táctiles» para probar las zonas calibradas. Usa + y − para ampliar.'};
+$('fullMap').onclick=async()=>{try{if(!document.fullscreenElement)await wrap.requestFullscreen();else await document.exitFullscreen()}catch(e){$('mapHint').textContent='La pantalla completa no está disponible en este navegador.'}};
+setZoom(1);
+render();
+</script><script>
+(function(){
+const ARECAS_DATA=[{"section": "Arecas 1", "id": "arecas1-1A", "key": "1A", "street": "Pradera del Alamo", "lat": 31.577316, "lon": -106.370847}, {"section": "Arecas 1", "id": "arecas1-1B", "key": "1B", "street": "Pradera del Alamo/Pradera de Almendro", "lat": 31.577004, "lon": -106.370563}, {"section": "Arecas 1", "id": "arecas1-1C", "key": "1C", "street": "Pradera de Almendro/Pradera de Algodón", "lat": 31.576742, "lon": -106.370206}, {"section": "Arecas 1", "id": "arecas1-1D", "key": "1D", "street": "Pradera de Algodón/Pradera de Nogal", "lat": 31.5766, "lon": -106.369645}, {"section": "Arecas 1", "id": "arecas1-1E", "key": "1E", "street": "Pradera de Cipreses/Pradera de Bugambilia", "lat": 31.575802, "lon": -106.369978}, {"section": "Arecas 1", "id": "arecas1-1F", "key": "1F", "street": "Pradera de Bugambilia/Pradera de Tulipan", "lat": 31.575472, "lon": -106.370252}, {"section": "Arecas 1", "id": "arecas1-1G", "key": "1G", "street": "Pradera de Tulipan", "lat": 31.575281, "lon": -106.370676}, {"section": "Arecas 1", "id": "arecas1-2A", "key": "2A", "street": "Pradera Fresno/Pradera de Cedro Blanco", "lat": 31.575919, "lon": -106.36863}, {"section": "Arecas 1", "id": "arecas1-2B", "key": "2B", "street": "Pradera de Cedro Blanco/Pradera de Bambu", "lat": 31.575645, "lon": -106.368244}, {"section": "Arecas 1", "id": "arecas1-2C", "key": "2C", "street": "Pradera de Bambu/Pradera de Pino", "lat": 31.575362, "lon": -106.367912}, {"section": "Arecas 1", "id": "arecas1-2D", "key": "2D", "street": "Pradera de Pino/Pradera de Amelia", "lat": 31.575047, "lon": -106.367606}, {"section": "Arecas 1", "id": "arecas1-2E", "key": "2E", "street": "Pradera de Amelia/Pradera de Caoba", "lat": 31.574818, "lon": -106.367241}, {"section": "Arecas 1", "id": "arecas1-2F", "key": "2F", "street": "Pradera de Caoba/Pradera de Margaritas", "lat": 31.574553, "lon": -106.366876}, {"section": "Arecas 1", "id": "arecas1-3A", "key": "3A", "street": "Pradera de Cedro Blanco/Pradera de Bambu", "lat": 31.574923, "lon": -106.368808}, {"section": "Arecas 1", "id": "arecas1-3B", "key": "3B", "street": "Pradera de Bambu/Pradera de Cipres", "lat": 31.573838, "lon": -106.367457}, {"section": "Arecas 1", "id": "arecas1-3C", "key": "3C", "street": "Pradera de Cipreses/Pradera de Kiwi", "lat": 31.573636, "lon": -106.366519}, {"section": "Arecas 1", "id": "arecas1-3D", "key": "3D", "street": "Pradera de Jazmin/Pradera de Encino", "lat": 31.573424, "lon": -106.365952}, {"section": "Arecas 1", "id": "arecas1-3E", "key": "3E", "street": "Pradera de Encino", "lat": 31.573284, "lon": -106.365498}, {"section": "Arecas 1", "id": "arecas1-4A", "key": "4A", "street": "Pradera de Laurel/Pradera de Naranjo", "lat": 31.574422, "lon": -106.364195}, {"section": "Arecas 1", "id": "arecas1-4B", "key": "4B", "street": "Pradera de Laurel/Pradera de Jazmin", "lat": 31.574795, "lon": -106.364429}, {"section": "Arecas 1", "id": "arecas1-4C", "key": "4C", "street": "Pradera de Roble", "lat": 31.574868, "lon": -106.365192}, {"section": "Arecas 1", "id": "arecas1-4D", "key": "4D", "street": "Pradera de Roble/Pradera de Cerezo", "lat": 31.575156, "lon": -106.364899}, {"section": "Arecas 1", "id": "arecas1-4E", "key": "4E", "street": "Pradera de Cerezo/Pradera de Naranjo", "lat": 31.575437, "lon": -106.364565}, {"section": "Arecas 1", "id": "arecas1-5A", "key": "5A", "street": "Pradera de Caoba/Pradera de Margaritas", "lat": 31.575318, "lon": -106.365521}, {"section": "Arecas 1", "id": "arecas1-5B", "key": "5B", "street": "Pradera de Amelia/Pradera de Caoba", "lat": 31.575571, "lon": -106.365841}, {"section": "Arecas 1", "id": "arecas1-5C", "key": "5C", "street": "Pradera de Pino/Pradera de Amelia", "lat": 31.57584, "lon": -106.366171}, {"section": "Arecas 1", "id": "arecas1-5D", "key": "5D", "street": "Pradera de Bambu/Pradera de Pino", "lat": 31.576144, "lon": -106.366455}, {"section": "Arecas 1", "id": "arecas1-5E", "key": "5E", "street": "Pradera de Cedro Blanco/Pradera de Bambu", "lat": 31.57644, "lon": -106.366807}, {"section": "Arecas 1", "id": "arecas1-5F", "key": "5F", "street": "Pradera Fresno/Pradera de Cedro Blanco", "lat": 31.576713, "lon": -106.367145}, {"section": "Arecas 1", "id": "arecas1-6A", "key": "6A", "street": "Pradera de Naranjo/Pradera de Rosa", "lat": 31.57855, "lon": -106.369185}, {"section": "Arecas 1", "id": "arecas1-6B", "key": "6B", "street": "Pradera de Naranjo/Pradera de Palma", "lat": 31.577654, "lon": -106.367715}, {"section": "Arecas 1", "id": "arecas1-6C", "key": "6C", "street": "Pradera de Algodón/Pradera de Nogal", "lat": 31.577513, "lon": -106.368418}, {"section": "Arecas 1", "id": "arecas1-6D", "key": "6D", "street": "Pradera de Almendro/Pradera de Algodón", "lat": 31.577887, "lon": -106.368681}, {"section": "Arecas 1", "id": "arecas1-6E", "key": "6E", "street": "Pradera de Almendro/Pradera de Rosa", "lat": 31.578335, "lon": -106.368826}, {"section": "Arecas 2", "id": "arecas2-1A", "key": "1A", "street": "Hoja de Acacia/Hoja de Almendro", "lat": 31.579138, "lon": -106.367351}, {"section": "Arecas 2", "id": "arecas2-1B", "key": "1B", "street": "Hoja de Maple/Hoja de Acacia", "lat": 31.578909, "lon": -106.366987}, {"section": "Arecas 2", "id": "arecas2-1C", "key": "1C", "street": "Hoja de Olivo/Hoja de Maple", "lat": 31.57865, "lon": -106.366558}, {"section": "Arecas 2", "id": "arecas2-1D", "key": "1D", "street": "Paseo del Sur/Hoja de Capulin", "lat": 31.578543, "lon": -106.365868}, {"section": "Arecas 2", "id": "arecas2-1E", "key": "1E", "street": "Hoja de Capulin/Hoja de Almendro", "lat": 31.578243, "lon": -106.366277}, {"section": "Arecas 2", "id": "arecas2-2A", "key": "2A", "street": "Hoja de Almendro", "lat": 31.576501, "lon": -106.364897}, {"section": "Arecas 2", "id": "arecas2-2B", "key": "2B", "street": "Pradera de Cerdro Blanco/Hoja de Aguacate", "lat": 31.577839, "lon": -106.365754}, {"section": "Arecas 2", "id": "arecas2-2C", "key": "2C", "street": "Hoja de Aguacate/Hoja de Olmo", "lat": 31.577577, "lon": -106.365405}, {"section": "Arecas 2", "id": "arecas2-2D", "key": "2D", "street": "Hoja de Olmo/Hoja de Trueno", "lat": 31.577312, "lon": -106.365079}, {"section": "Arecas 2", "id": "arecas2-2E", "key": "2E", "street": "Hoja de Trueno/Hoja de Durazno", "lat": 31.57706, "lon": -106.364733}, {"section": "Arecas 2", "id": "arecas2-2F", "key": "2F", "street": "Hoja de Durazno/Hoja de Manzano", "lat": 31.576766, "lon": -106.3644}, {"section": "Arecas 2", "id": "arecas2-2G", "key": "2G", "street": "Hoja de Manzano/Hoja de Abedul", "lat": 31.576459, "lon": -106.364081}, {"section": "Arecas 2", "id": "arecas2-2H", "key": "2H", "street": "Hoja de Abedul/Hoja de Cedro", "lat": 31.576197, "lon": -106.363764}, {"section": "Arecas 2", "id": "arecas2-2I", "key": "2I", "street": "Hoja de Cedro", "lat": 31.575958, "lon": -106.363443}, {"section": "Arecas 2", "id": "arecas2-3A", "key": "3A", "street": "Hoja de Cedro", "lat": 31.577023, "lon": -106.362186}, {"section": "Arecas 2", "id": "arecas2-3B", "key": "3B", "street": "Hoja de Pirul/Hoja de Palo Verde", "lat": 31.577047, "lon": -106.363173}, {"section": "Arecas 2", "id": "arecas2-3C", "key": "3C", "street": "Hoja de Trueno/Hoja de Durazno", "lat": 31.577837, "lon": -106.363313}, {"section": "Arecas 2", "id": "arecas2-3D", "key": "3D", "street": "Hoja de Olmo/Hoja de Trueno", "lat": 31.578125, "lon": -106.363605}, {"section": "Arecas 2", "id": "arecas2-3E", "key": "3E", "street": "Hoja de Aguacate/Hoja de Olmo", "lat": 31.578386, "lon": -106.363988}, {"section": "Arecas 2", "id": "arecas2-3F", "key": "3F", "street": "Pradera de Cerdro Blanco/Hoja de Aguacate", "lat": 31.578919, "lon": -106.364572}, {"section": "Arecas 2", "id": "arecas2-4A", "key": "4A", "street": "Hoja de Eucalipto/Hoja de Mora", "lat": 31.578777, "lon": -106.363162}, {"section": "Arecas 2", "id": "arecas2-4B", "key": "4B", "street": "Hoja de Mora/Hoja de Cerezo", "lat": 31.579085, "lon": -106.362806}, {"section": "Arecas 2", "id": "arecas2-4C", "key": "4C", "street": "Hoja de Cerezo", "lat": 31.579325, "lon": -106.362449}, {"section": "Arecas 2", "id": "arecas2-4D", "key": "4D", "street": "Hoja de Cerezo", "lat": 31.580696, "lon": -106.364034}, {"section": "Arecas 2", "id": "arecas2-4E", "key": "4E", "street": "Hoja de Mora/Hoja de Cerezo", "lat": 31.580379, "lon": -106.364341}, {"section": "Arecas 2", "id": "arecas2-4F", "key": "4F", "street": "Hoja de Eucalipto/Hoja de Mora", "lat": 31.580098, "lon": -106.364671}, {"section": "Arecas 2", "id": "arecas2-4G", "key": "4G", "street": "Hoja de Acacia", "lat": 31.580756, "lon": -106.365166}, {"section": "Arecas 2", "id": "arecas2-5A", "key": "5A", "street": "Hoja de Acacia", "lat": 31.580181, "lon": -106.36595}, {"section": "Arecas 2", "id": "arecas2-5B", "key": "5B", "street": "Hoja de Acacia/Hoja de Maple", "lat": 31.579871, "lon": -106.365683}, {"section": "Arecas 2", "id": "arecas2-5C", "key": "5C", "street": "Hoja de Maple/Hoja de Olivo", "lat": 31.579559, "lon": -106.365377}, {"section": "Arecas 2", "id": "arecas2-5D", "key": "5D", "street": "Hoja de Olivo/Hoja de Roble", "lat": 31.579268, "lon": -106.364997}];
+
+window.ARECAS_MENU_DATA=ARECAS_DATA;
+const q=document.getElementById('arecasSearch');
+const results=document.getElementById('arecasResults');
+const count=document.getElementById('arecasCount');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function mapUrl(d){return `https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`;}
+function render(term=''){
+ const t=term.trim().toLocaleLowerCase('es');
+ const found=ARECAS_DATA.filter(d=>(d.section+' '+d.key+' '+d.street).toLocaleLowerCase('es').includes(t));
+ count.textContent=`${found.length} de ${ARECAS_DATA.length} territorios`;
+ results.innerHTML=found.map(d=>`<a class="arecas-result" href="${mapUrl(d)}" target="_blank" rel="noopener"><strong>${esc(d.section.replace('Arecas ','A'))} · ${esc(d.key)}</strong><span>${esc(d.street)}</span></a>`).join('') || '<div class="hint">No se encontraron territorios.</div>';
+}
+q.addEventListener('input',()=>render(q.value));
+render();
+const stage=document.getElementById('arecasStage'), viewport=document.getElementById('arecasViewport');
+const arecasTouchBtn=document.getElementById('arecasTouchToggle');
+arecasTouchBtn.addEventListener('click',()=>{
+ const on=stage.classList.toggle('touch-on');
+ arecasTouchBtn.classList.toggle('active',on);
+ arecasTouchBtn.setAttribute('aria-pressed',String(on));
+ arecasTouchBtn.textContent=on?'✓ Zonas táctiles activas':'◎ Activar zonas táctiles';
+});
+let zoom=1;
+const MAX_ZOOM=4;
+function baseMapWidth(){return Math.min(viewport.clientWidth || 791, 791);}
+function setZoom(z, anchorX=null, anchorY=null){
+ const oldW=stage.getBoundingClientRect().width;
+ const oldH=stage.getBoundingClientRect().height;
+ const cx=anchorX===null?viewport.clientWidth/2:anchorX;
+ const cy=anchorY===null?viewport.clientHeight/2:anchorY;
+ const relX=(viewport.scrollLeft+cx)/Math.max(1,oldW);
+ const relY=(viewport.scrollTop+cy)/Math.max(1,oldH);
+ zoom=Math.max(1,Math.min(MAX_ZOOM,z));
+ stage.style.width=(baseMapWidth()*zoom)+'px';
+ requestAnimationFrame(()=>{
+  const nw=stage.getBoundingClientRect().width, nh=stage.getBoundingClientRect().height;
+  viewport.scrollLeft=Math.max(0,relX*nw-cx);
+  viewport.scrollTop=Math.max(0,relY*nh-cy);
+ });
+ document.getElementById('arecasZoomOut').disabled=zoom<=1;
+ document.getElementById('arecasZoomIn').disabled=zoom>=MAX_ZOOM;
+}
+document.getElementById('arecasZoomIn').addEventListener('click',()=>setZoom(zoom+.25));
+document.getElementById('arecasZoomOut').addEventListener('click',()=>setZoom(zoom-.25));
+document.getElementById('arecasZoomFit').addEventListener('click',()=>{setZoom(1);viewport.scrollTo({left:0,top:0,behavior:'smooth'});});
+document.getElementById('arecasShowList').addEventListener('click',()=>{document.getElementById('arecasListPanel').scrollIntoView({behavior:'smooth',block:'start'});q.focus();});
+// Zoom con Ctrl + rueda; el desplazamiento normal sigue recorriendo el plano.
+viewport.addEventListener('wheel',e=>{
+ if(!e.ctrlKey)return;
+ e.preventDefault();
+ const r=viewport.getBoundingClientRect();
+ setZoom(zoom+(e.deltaY<0?.15:-.15),e.clientX-r.left,e.clientY-r.top);
+},{passive:false});
+// Pellizco para zoom y arrastre cuando el plano ya está ampliado.
+const pointers=new Map();let pinch=null,drag=null,suppressClickUntil=0;
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+viewport.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ const r=viewport.getBoundingClientRect();
+ pointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
+ if(pointers.size===2){const pts=[...pointers.values()];pinch={distance:distance(pts[0],pts[1]),zoom};drag=null;}
+ else if(pointers.size===1&&zoom>1){drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,moved:false};}
+},{passive:true});
+viewport.addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ const r=viewport.getBoundingClientRect();
+ pointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
+ if(pointers.size===2&&pinch){
+  const pts=[...pointers.values()],d=distance(pts[0],pts[1]);
+  e.preventDefault();
+  setZoom(pinch.zoom*d/Math.max(1,pinch.distance),(pts[0].x+pts[1].x)/2,(pts[0].y+pts[1].y)/2);
+ } else if(pointers.size===1&&drag&&zoom>1){
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>5){drag.moved=true;e.preventDefault();viewport.scrollLeft=drag.left-dx;viewport.scrollTop=drag.top-dy;}
+ }
+},{passive:false});
+function finishPointer(e){
+ const p=pointers.get(e.pointerId);
+ if(pinch&&pointers.size===2) pinch=null;
+ if(drag&&drag.moved)suppressClickUntil=Date.now()+350;
+ pointers.delete(e.pointerId);
+ if(pointers.size<2)pinch=null;
+ if(pointers.size===0)drag=null;
+}
+viewport.addEventListener('pointerup',finishPointer);
+viewport.addEventListener('pointercancel',finishPointer);
+viewport.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}},true);
+function resetArecasWidth(){if(zoom===1)stage.style.width=baseMapWidth()+'px';else setZoom(zoom);}
+window.addEventListener('resize',resetArecasWidth,{passive:true});
+const img=stage.querySelector('img');
+stage.style.width=baseMapWidth()+'px';
+img.addEventListener('load',()=>{stage.style.width=(baseMapWidth()*zoom)+'px';});
+})();
+</script>
+<script>
+(function(){
+ const sharedDrawer=document.getElementById('drawer');
+ if(sharedDrawer && sharedDrawer.parentElement!==document.body) document.body.appendChild(sharedDrawer);
+ const track=document.getElementById('bookTrack');
+ const pages=[...track.querySelectorAll('.book-page')];
+ const names=['Parajes del Sur','Arecas 1 y 2','Cerradas del Sur','Cerradas San Pedro'];
+ const nameEl=document.getElementById('bookPageName'),counter=document.getElementById('bookCounter');
+ const prev=document.getElementById('bookPrev'),next=document.getElementById('bookNext');
+ let current=0;
+ function go(i){i=Math.max(0,Math.min(pages.length-1,i));pages[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});setCurrent(i);}
+ function setCurrent(i){current=i;window.__bookPageIndex=i;nameEl.textContent=names[i];counter.textContent=`${i+1} / ${pages.length}`;prev.disabled=i===0;next.disabled=i===pages.length-1;const drawer=document.getElementById('drawer');if(drawer&&drawer.classList.contains('open')){const input=document.getElementById('q');input.value='';renderBookMenu('');}}
+ prev.addEventListener('click',()=>go(current-1));next.addEventListener('click',()=>go(current+1));
+ let raf=0;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));if(i!==current)setCurrent(i);});},{passive:true});
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1);});
+ setCurrent(0);
+})();
+</script></body></html>
