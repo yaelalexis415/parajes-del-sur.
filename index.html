@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174d70"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Parajes del Sur — Libro de territorios</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174d70"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Parajes del Sur — Catálogo 2.7 · prueba de zonas</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174d70"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Parajes del Sur — Libro de territorios</title><meta name="book-version" content="1.1-funciones-restauradas"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174d70"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Parajes del Sur — Catálogo 2.7 · prueba de zonas</title><style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#172b3a;background:#f4f7fa}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;z-index:30;background:#174d70;color:white;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px #0002}h1{font-size:1.05rem;margin:0}header p{margin:2px 0 0;font-size:.78rem}.headtxt{flex:1}.iconbtn{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#174d70;font-size:1.55rem;display:grid;place-items:center;padding:0}.wrap{padding:8px 10px 90px;max-width:950px;margin:auto}.panel{background:white;border-radius:14px;padding:10px;margin:8px 0;box-shadow:0 2px 10px #1231}input,textarea,button,select{font:inherit}input,textarea,select{width:100%;padding:12px;border:1px solid #b8c7d1;border-radius:10px;margin:6px 0}button,.btn{border:0;border-radius:10px;padding:11px 13px;background:#175d88;color:white;font-weight:600;cursor:pointer}.secondary{background:#e7f0f6;color:#174d70}.map-panel{padding:7px}.map-title{font-size:.9rem;font-weight:700;margin:3px 4px 7px}.mapwrap{position:relative;touch-action:pan-y;line-height:0}.mapwrap img{width:100%;height:auto;display:block;border-radius:8px;user-select:none;-webkit-user-drag:none}#hotspots{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.hotspot{fill:#ffdf00;fill-opacity:0;stroke:transparent;stroke-width:5;pointer-events:all;cursor:pointer;touch-action:manipulation}.hotspot:active{fill:#20a05a;fill-opacity:.24;stroke:#174d70;stroke-opacity:.9}.list{display:grid;gap:8px}.territory{display:grid;grid-template-columns:58px 1fr;gap:8px;text-align:left;width:100%;background:#f0f6fa;color:#16394e;border:1px solid #d7e2e9}.territory strong{font-size:1.1rem}.territory small{display:block;font-weight:400;color:#4b6575}.territory .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.territory .maplink{display:inline-block;text-decoration:none;background:#175d88;color:white;border-radius:8px;padding:8px 10px;font-weight:600;font-size:.88rem}.territory .notebtn{padding:8px 10px;font-size:.88rem}.hide{display:none!important}.hint{font-size:.84rem;color:#4e6472}.status{font-size:.85rem;color:#26734b;min-height:1.2em}.fab{position:fixed;right:17px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;font-size:2rem;padding:0;box-shadow:0 4px 14px #0004}.drawer{position:fixed;inset:0;z-index:50;background:#0006;display:none}.drawer.open{display:block}.drawerbox{position:absolute;right:0;top:0;bottom:0;width:min(90vw,420px);overflow:auto;background:#f4f7fa;padding:12px;box-shadow:-4px 0 16px #0003}.drawerhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.drawerhead h2{font-size:1.1rem}.note-modal{position:fixed;inset:0;z-index:60;background:#0007;display:none;align-items:flex-end;justify-content:center}.note-modal.open{display:flex}.note-box{background:white;width:100%;max-width:650px;border-radius:18px 18px 0 0;padding:18px;max-height:85vh;overflow:auto}.note-box h2{margin:0 0 8px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.empty{padding:12px;color:#526777}
 
 .maptools{position:sticky;top:64px;z-index:8;display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px;padding:7px 3px;background:#fff;border-radius:10px;box-shadow:0 2px 8px #1232}.maptools button{padding:9px 11px;font-size:.88rem;min-height:40px}.mapwrap{position:relative;overflow:auto;max-height:72vh;border-radius:8px;touch-action:none;overscroll-behavior:contain;cursor:grab;-webkit-overflow-scrolling:touch}.mapwrap:active{cursor:grabbing}.mapstage{position:relative;width:100%;min-width:100%;line-height:0;user-select:none;-webkit-user-select:none;touch-action:none}.mapstage img{width:100%;height:auto;display:block;pointer-events:none}.mapstage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mapstage .hotspot{pointer-events:none}.mapstage.touch-on svg{pointer-events:auto}.mapstage.touch-on .hotspot{pointer-events:all;stroke:transparent;stroke-width:0;fill:#ffd400;fill-opacity:0}.mapstage.touch-on .hotspot:active{fill:#20a05a;fill-opacity:.28;stroke:transparent}.mapwrap:fullscreen{background:#fff;max-height:none;padding:12px}.mapwrap:fullscreen .mapstage{width:min(100%,1600px);margin:auto}.maptools button.active{background:#175d88;color:#fff}@media(max-width:520px){.maptools{top:58px}.maptools button{flex:1 1 auto;padding:9px 8px;font-size:.82rem}}</style><style>
@@ -6,6 +6,7 @@
 html,body{width:100%;height:100%;overflow:hidden}
 body{background:#edf2f6;color:var(--book-ink)}
 .book-header{height:var(--book-top);display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--book-navy);color:#fff;box-shadow:0 3px 14px #102c3d33;position:relative;z-index:100}
+.book-menu-button{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#174d70;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 7px #102c3d22}.book-menu-button:focus-visible{outline:3px solid #ffd45c;outline-offset:2px}
 .book-brand{display:flex;align-items:center;gap:10px;min-width:190px}
 .book-logo{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--book-navy);display:grid;place-items:center;font-size:21px;font-weight:800}
 .book-brand strong{display:block;font-size:1rem;line-height:1.1}.book-brand small{display:block;font-size:.72rem;opacity:.86;margin-top:3px}
@@ -31,7 +32,7 @@ body{background:#edf2f6;color:var(--book-ink)}
 .arecas-pill{padding:8px 12px;background:#dcecf5;color:#174d70;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap}
 .arecas-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px;background:white;border-radius:12px;box-shadow:0 2px 10px #1232;margin-bottom:10px;position:sticky;top:0;z-index:8}
 .arecas-controls button{min-height:40px;padding:8px 14px;border:0;border-radius:9px;background:#e8f1f6;color:#174d70;font:600 .88rem system-ui;cursor:pointer}
-.arecas-map-viewport{width:100%;max-height:calc(100dvh - 220px);overflow:auto;background:white;border-radius:12px;box-shadow:0 2px 12px #102c3d22;overscroll-behavior:contain;touch-action:pan-x pan-y;position:relative}
+.arecas-map-viewport{width:100%;max-height:calc(100dvh - 220px);overflow:auto;background:white;border-radius:12px;box-shadow:0 2px 12px #102c3d22;overscroll-behavior:contain;touch-action:none;position:relative}
 .arecas-map-stage{position:relative;width:min(100%,791px);min-width:100%;margin:0 auto;line-height:0;transform-origin:top left;user-select:none;-webkit-user-select:none}
 .arecas-map-stage img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 .arecas-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -50,8 +51,8 @@ body{background:#edf2f6;color:var(--book-ink)}
 .coming-card{position:relative;width:min(88%,620px);background:white;border:1px solid #d9e5eb;border-radius:20px;padding:clamp(22px,5vw,44px);box-shadow:0 12px 40px #1232;overflow:hidden}
 .coming-card h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:7px 0 12px;color:#173c54}.coming-card p{line-height:1.55;color:#567080;max-width:48ch}.coming-mark{position:absolute;right:18px;top:8px;font-size:6rem;font-weight:900;color:#eaf2f6;line-height:1}
 .coming-status{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:999px;background:#fff4d8;color:#856018;font-size:.75rem;font-weight:800}
-@media(max-width:600px){:root{--book-top:62px}.book-header{gap:7px;padding:7px 9px}.book-logo{width:38px;height:38px}.book-brand{min-width:0;gap:8px}.book-brand strong{font-size:.9rem}.book-brand small{font-size:.64rem}.book-page-name{max-width:28vw;font-size:.78rem}.book-nav{gap:4px}.book-nav button{width:34px;height:34px}.book-page-counter{min-width:45px;font-size:.68rem}.arecas-page-wrap{padding:10px 8px 24px}.arecas-map-viewport{max-height:calc(100dvh - 195px)}.arecas-results{grid-template-columns:1fr 1fr}.arecas-result{gap:7px;padding:8px}.arecas-result span{font-size:.72rem}}
-</style></head><body><header class="book-header"><div class="book-brand"><div class="book-logo">PS</div><div><strong>Parajes del Sur</strong><small>Libro digital de territorios</small></div></div><div class="book-spacer"></div><div class="book-page-name" id="bookPageName">Parajes del Sur</div><nav class="book-nav" aria-label="Navegación del libro"><button type="button" id="bookPrev" aria-label="Página anterior">‹</button><span class="book-page-counter" id="bookCounter">1 / 4</span><button type="button" id="bookNext" aria-label="Página siguiente">›</button></nav></header>
+@media(max-width:600px){:root{--book-top:62px}.book-header{gap:7px;padding:7px 9px}.book-menu-button{flex-basis:38px;width:38px;height:38px;font-size:23px}.book-logo{width:38px;height:38px}.book-brand{min-width:0;gap:8px}.book-brand strong{font-size:.9rem}.book-brand small{font-size:.64rem}.book-page-name{max-width:28vw;font-size:.78rem}.book-nav{gap:4px}.book-nav button{width:34px;height:34px}.book-page-counter{min-width:45px;font-size:.68rem}.arecas-page-wrap{padding:10px 8px 24px}.arecas-map-viewport{max-height:calc(100dvh - 195px)}.arecas-results{grid-template-columns:1fr 1fr}.arecas-result{gap:7px;padding:8px}.arecas-result span{font-size:.72rem}}
+</style></head><body><header class="book-header"><button type="button" class="book-menu-button" id="menuBtn" aria-label="Buscar territorios" title="Buscar territorios">☰</button><div class="book-brand"><div class="book-logo">PS</div><div><strong>Parajes del Sur</strong><small>Libro digital de territorios</small></div></div><div class="book-spacer"></div><div class="book-page-name" id="bookPageName">Parajes del Sur</div><nav class="book-nav" aria-label="Navegación del libro"><button type="button" id="bookPrev" aria-label="Página anterior">‹</button><span class="book-page-counter" id="bookCounter">1 / 4</span><button type="button" id="bookNext" aria-label="Página siguiente">›</button></nav></header>
 <div class="book-track" id="bookTrack">
 <section class="book-page page-parajes" id="page-parajes" aria-label="Parajes del Sur"><main class="wrap">
 <section class="panel map-panel"><div class="map-title">Plano de Parajes del Sur</div><div class="maptools"><button type="button" id="touchToggle" class="secondary">◎ Activar zonas táctiles</button><button type="button" id="zoomOut" class="secondary" aria-label="Alejar">−</button><button type="button" id="zoomIn" class="secondary" aria-label="Acercar">＋</button><button type="button" id="zoomReset" class="secondary">Ajustar</button><button type="button" id="fullMap" class="secondary">⛶ Pantalla completa</button></div><div class="mapwrap" id="mapwrap"><div class="mapstage" id="mapstage"><img id="map" src="plano_parajes.png" alt="Plano de Parajes del Sur"><svg id="hotspots" viewBox="0 0 2048 1582" preserveAspectRatio="none" aria-label="Zonas táctiles de los 201 territorios">
@@ -358,7 +359,7 @@ function render(q=''){let a=DATA.filter(d=>(d.key+' '+d.street).toLowerCase().in
 function select(k){selected=DATA.find(d=>d.key===k);if(!selected)return;$('detailTitle').textContent='Territorio '+k;$('detailHint').textContent='Calle: '+selected.street;$('detailActions').innerHTML=`<a class="btn" href="${maps(selected)}" target="_blank" rel="noopener">Abrir ubicación en Google Maps</a>`}
 function openNote(k=''){ $('noteTerritory').value=k;$('noteText').value=k?(state.notes[k]||''):'';$('noteStatus').textContent='';$('noteModal').classList.add('open');if(k)select(k)}
 $('q').oninput=e=>render(e.target.value);$('menuBtn').onclick=()=>{$('drawer').classList.add('open');$('q').focus()};$('closeMenu').onclick=()=>$('drawer').classList.remove('open');$('drawer').addEventListener('click',e=>{if(e.target===$('drawer'))$('drawer').classList.remove('open')});$('addNote').onclick=()=>openNote(selected?.key||'');$('closeNote').onclick=()=> $('noteModal').classList.remove('open');$('noteModal').addEventListener('click',e=>{if(e.target===$('noteModal'))$('noteModal').classList.remove('open')});$('saveNote').onclick=()=>{let k=$('noteTerritory').value.trim().toUpperCase(),d=DATA.find(x=>x.key===k);if(!d){$('noteStatus').textContent='Escribe una clave válida, por ejemplo 1A.';return}state.notes[k]=$('noteText').value.trim();persist();$('noteStatus').textContent='Nota guardada para '+k+'.';select(k);render($('q').value)};
-function openHotspot(e){const h=e.target.closest ? e.target.closest('.hotspot') : null;if(!h||!stage.classList.contains('touch-on'))return;const d=DATA.find(x=>x.key===h.getAttribute('data-key'));if(!d)return;e.preventDefault();e.stopPropagation();select(d.key);window.location.assign(maps(d));}
+function openHotspot(e){const h=e.target.closest ? e.target.closest('.hotspot') : null;if(!h||!stage.classList.contains('touch-on'))return;const d=DATA.find(x=>x.key===h.getAttribute('data-key'));if(!d)return;e.preventDefault();e.stopPropagation();select(d.key);window.open(maps(d),'_blank','noopener,noreferrer');}
 $('hotspots').addEventListener('click',openHotspot,true);
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo_parajes_sur.json';a.click();URL.revokeObjectURL(a.href)};$('import').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!v.notes||!Array.isArray(v.pins))throw Error();state=v;persist();render($('q').value);$('noteStatus').textContent='Respaldo importado.'}catch(err){$('status').textContent='No se pudo leer ese respaldo.'}};
 $('territoryOptions').innerHTML=DATA.map(d=>`<option value="${d.key}">${esc(d.street)}</option>`).join('');
@@ -392,7 +393,7 @@ wrap.addEventListener('pointermove',e=>{
 },{passive:false});
 function endPointer(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=null;if(activePointers.size===0)dragStart=null}
 wrap.addEventListener('pointerup',endPointer);wrap.addEventListener('pointercancel',endPointer);wrap.addEventListener('lostpointercapture',endPointer);
-wrap.addEventListener('wheel',e=>{if(e.ctrlKey||e.deltaY){e.preventDefault();const r=wrap.getBoundingClientRect();setZoom(zoomLevel+(e.deltaY<0?0.12:-0.12),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
+wrap.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();const r=wrap.getBoundingClientRect();setZoom(zoomLevel+(e.deltaY<0?0.15:-0.15),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
 touchBtn.onclick=()=>{const on=stage.classList.toggle('touch-on');touchBtn.classList.toggle('active',on);touchBtn.textContent=on?'✓ Zonas táctiles activas':'◎ Activar zonas táctiles';$('mapHint').textContent=on?'Toca cualquiera de los 201 territorios para abrir su ubicación en Google Maps.':'Activa «Zonas táctiles» para probar las zonas calibradas. Usa + y − para ampliar.'};
 $('fullMap').onclick=async()=>{try{if(!document.fullscreenElement)await wrap.requestFullscreen();else await document.exitFullscreen()}catch(e){$('mapHint').textContent='La pantalla completa no está disponible en este navegador.'}};
 setZoom(1);
@@ -416,21 +417,75 @@ q.addEventListener('input',()=>render(q.value));
 render();
 const stage=document.getElementById('arecasStage'), viewport=document.getElementById('arecasViewport');
 let zoom=1;
-function setZoom(z){
- zoom=Math.max(1,Math.min(3.5,z));
- stage.style.width=(Math.min(100,100*zoom))+'%';
- if(zoom>1){stage.style.width=(viewport.clientWidth*zoom)+'px';}
- else {stage.style.width='min(100%, 791px)'; viewport.scrollTo({left:0,top:0,behavior:'smooth'});}
+const MAX_ZOOM=4;
+function baseMapWidth(){return Math.min(viewport.clientWidth || 791, 791);}
+function setZoom(z, anchorX=null, anchorY=null){
+ const oldW=stage.getBoundingClientRect().width;
+ const oldH=stage.getBoundingClientRect().height;
+ const cx=anchorX===null?viewport.clientWidth/2:anchorX;
+ const cy=anchorY===null?viewport.clientHeight/2:anchorY;
+ const relX=(viewport.scrollLeft+cx)/Math.max(1,oldW);
+ const relY=(viewport.scrollTop+cy)/Math.max(1,oldH);
+ zoom=Math.max(1,Math.min(MAX_ZOOM,z));
+ stage.style.width=(baseMapWidth()*zoom)+'px';
+ requestAnimationFrame(()=>{
+  const nw=stage.getBoundingClientRect().width, nh=stage.getBoundingClientRect().height;
+  viewport.scrollLeft=Math.max(0,relX*nw-cx);
+  viewport.scrollTop=Math.max(0,relY*nh-cy);
+ });
  document.getElementById('arecasZoomOut').disabled=zoom<=1;
- document.getElementById('arecasZoomIn').disabled=zoom>=3.5;
+ document.getElementById('arecasZoomIn').disabled=zoom>=MAX_ZOOM;
 }
 document.getElementById('arecasZoomIn').addEventListener('click',()=>setZoom(zoom+.25));
 document.getElementById('arecasZoomOut').addEventListener('click',()=>setZoom(zoom-.25));
-document.getElementById('arecasZoomFit').addEventListener('click',()=>setZoom(1));
+document.getElementById('arecasZoomFit').addEventListener('click',()=>{setZoom(1);viewport.scrollTo({left:0,top:0,behavior:'smooth'});});
 document.getElementById('arecasShowList').addEventListener('click',()=>{document.getElementById('arecasListPanel').scrollIntoView({behavior:'smooth',block:'start'});q.focus();});
-// Preserve the SVG coordinate ratio even when the map is zoomed.
+// Zoom con Ctrl + rueda; el desplazamiento normal sigue recorriendo el plano.
+viewport.addEventListener('wheel',e=>{
+ if(!e.ctrlKey)return;
+ e.preventDefault();
+ const r=viewport.getBoundingClientRect();
+ setZoom(zoom+(e.deltaY<0?.15:-.15),e.clientX-r.left,e.clientY-r.top);
+},{passive:false});
+// Pellizco para zoom y arrastre cuando el plano ya está ampliado.
+const pointers=new Map();let pinch=null,drag=null,suppressClickUntil=0;
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+viewport.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ const r=viewport.getBoundingClientRect();
+ pointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
+ if(pointers.size===2){const pts=[...pointers.values()];pinch={distance:distance(pts[0],pts[1]),zoom};drag=null;}
+ else if(pointers.size===1&&zoom>1){drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,moved:false};}
+},{passive:true});
+viewport.addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ const r=viewport.getBoundingClientRect();
+ pointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
+ if(pointers.size===2&&pinch){
+  const pts=[...pointers.values()],d=distance(pts[0],pts[1]);
+  e.preventDefault();
+  setZoom(pinch.zoom*d/Math.max(1,pinch.distance),(pts[0].x+pts[1].x)/2,(pts[0].y+pts[1].y)/2);
+ } else if(pointers.size===1&&drag&&zoom>1){
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>5){drag.moved=true;e.preventDefault();viewport.scrollLeft=drag.left-dx;viewport.scrollTop=drag.top-dy;}
+ }
+},{passive:false});
+function finishPointer(e){
+ const p=pointers.get(e.pointerId);
+ if(pinch&&pointers.size===2) pinch=null;
+ if(drag&&drag.moved)suppressClickUntil=Date.now()+350;
+ pointers.delete(e.pointerId);
+ if(pointers.size<2)pinch=null;
+ if(pointers.size===0)drag=null;
+}
+viewport.addEventListener('pointerup',finishPointer);
+viewport.addEventListener('pointercancel',finishPointer);
+viewport.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}},true);
+function resetArecasWidth(){if(zoom===1)stage.style.width=baseMapWidth()+'px';else setZoom(zoom);}
+window.addEventListener('resize',resetArecasWidth,{passive:true});
 const img=stage.querySelector('img');
-img.addEventListener('load',()=>{stage.style.width='min(100%, 791px)';});
+stage.style.width=baseMapWidth()+'px';
+img.addEventListener('load',()=>{stage.style.width=(baseMapWidth()*zoom)+'px';});
 })();
 </script>
 <script>
