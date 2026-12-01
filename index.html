@@ -376,15 +376,132 @@ window.CERRADAS_MENU_DATA=[{"stage": 1, "key": "1A", "street": "Tepozteco/Cerro 
 $('territoryOptions').innerHTML += (window.CERRADAS_MENU_DATA||[]).map(d=>`<option value=\"${d.noteKey}\">Etapa ${d.stage} · ${esc(d.street)}</option>`).join('');
 
 // Interacción independiente para las tres etapas de Cerradas del Sur.
+// Zoom con botones, rueda (Ctrl + rueda), pellizco y arrastre al ampliar.
 document.querySelectorAll('.cs-stage-card').forEach(card=>{
- const viewport=card.querySelector('.cs-viewport'),stage=card.querySelector('.cs-map-stage');let zoom=1;
- const apply=()=>{stage.style.width=(zoom*100)+'%';};
- card.querySelector('.cs-toggle').addEventListener('click',e=>{card.classList.toggle('touch-on');const on=card.classList.contains('touch-on');e.currentTarget.classList.toggle('active',on);e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'◎ Zonas táctiles activas':'◎ Activar zonas táctiles';});
- card.querySelector('.cs-zoom-in').onclick=()=>{zoom=Math.min(4,zoom+.2);apply()};
- card.querySelector('.cs-zoom-out').onclick=()=>{zoom=Math.max(1,zoom-.2);apply()};
- card.querySelector('.cs-reset').onclick=()=>{zoom=1;apply();viewport.scrollTo({top:0,left:0,behavior:'smooth'})};
- card.addEventListener('click',e=>{const a=e.target.closest('.cs-link');if(a&&!card.classList.contains('touch-on')){e.preventDefault();e.stopPropagation();}} ,true);
- card.querySelector('svg').addEventListener('click',e=>{const p=e.target.closest('.cs-hit');if(!p||!card.classList.contains('touch-on'))return;const key=p.dataset.key;const d=(window.CERRADAS_MENU_DATA||[]).find(x=>x.noteKey===key);if(d){e.preventDefault();window.open(`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`,'_blank','noopener,noreferrer');}},true);
+ const viewport=card.querySelector('.cs-viewport');
+ const stage=card.querySelector('.cs-map-stage');
+ const img=stage.querySelector('img');
+ const zoomIn=card.querySelector('.cs-zoom-in');
+ const zoomOut=card.querySelector('.cs-zoom-out');
+ const reset=card.querySelector('.cs-reset');
+ let zoom=1, baseWidth=0, pointers=new Map(), pinch=null, drag=null, suppressClickUntil=0;
+
+ const measure=()=>{
+   const width=viewport.clientWidth;
+   if(width>0){
+     baseWidth=width;
+     stage.style.width=(baseWidth*zoom)+'px';
+     updateButtons();
+   }
+ };
+ const updateButtons=()=>{
+   zoomIn.disabled=zoom>=4;
+   zoomOut.disabled=zoom<=1;
+ };
+ const setZoom=(next,anchorX=null,anchorY=null)=>{
+   const oldWidth=Math.max(1,stage.getBoundingClientRect().width);
+   const oldHeight=Math.max(1,stage.getBoundingClientRect().height);
+   const cx=anchorX===null?viewport.clientWidth/2:anchorX;
+   const cy=anchorY===null?viewport.clientHeight/2:anchorY;
+   const relX=(viewport.scrollLeft+cx)/oldWidth;
+   const relY=(viewport.scrollTop+cy)/oldHeight;
+   zoom=Math.max(1,Math.min(4,next));
+   if(!baseWidth)baseWidth=viewport.clientWidth;
+   stage.style.width=(baseWidth*zoom)+'px';
+   requestAnimationFrame(()=>{
+     const newWidth=stage.getBoundingClientRect().width;
+     const newHeight=stage.getBoundingClientRect().height;
+     viewport.scrollLeft=Math.max(0,relX*newWidth-cx);
+     viewport.scrollTop=Math.max(0,relY*newHeight-cy);
+     updateButtons();
+   });
+ };
+ const resetZoom=()=>{
+   zoom=1;
+   if(!baseWidth)baseWidth=viewport.clientWidth;
+   stage.style.width=baseWidth+'px';
+   viewport.scrollTo({left:0,top:0,behavior:'smooth'});
+   updateButtons();
+ };
+
+ measure();
+ if(img.complete)measure(); else img.addEventListener('load',measure,{once:true});
+ window.addEventListener('resize',measure,{passive:true});
+ zoomIn.addEventListener('click',()=>setZoom(zoom+.25));
+ zoomOut.addEventListener('click',()=>setZoom(zoom-.25));
+ reset.addEventListener('click',resetZoom);
+
+ card.querySelector('.cs-toggle').addEventListener('click',e=>{
+   card.classList.toggle('touch-on');
+   const on=card.classList.contains('touch-on');
+   e.currentTarget.classList.toggle('active',on);
+   e.currentTarget.setAttribute('aria-pressed',String(on));
+   e.currentTarget.textContent=on?'◎ Zonas táctiles activas':'◎ Activar zonas táctiles';
+ });
+ card.addEventListener('click',e=>{
+   const a=e.target.closest('.cs-link');
+   if(a&&!card.classList.contains('touch-on')){e.preventDefault();e.stopPropagation();}
+ },true);
+ card.querySelector('svg').addEventListener('click',e=>{
+   const polygon=e.target.closest('.cs-hit');
+   if(!polygon||!card.classList.contains('touch-on'))return;
+   const key=polygon.dataset.key;
+   const data=(window.CERRADAS_MENU_DATA||[]).find(x=>x.noteKey===key);
+   if(data){
+     e.preventDefault();
+     window.open(`https://www.google.com/maps/search/?api=1&query=${data.lat},${data.lon}`,'_blank','noopener,noreferrer');
+   }
+ },true);
+
+ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ viewport.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   const rect=viewport.getBoundingClientRect();
+   pointers.set(e.pointerId,{x:e.clientX-rect.left,y:e.clientY-rect.top});
+   if(pointers.size===2){
+     const pts=[...pointers.values()];
+     pinch={distance:distance(pts[0],pts[1]),zoom};
+     drag=null;
+   }else if(pointers.size===1&&zoom>1){
+     drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,moved:false};
+   }
+ });
+ viewport.addEventListener('pointermove',e=>{
+   if(!pointers.has(e.pointerId))return;
+   const rect=viewport.getBoundingClientRect();
+   pointers.set(e.pointerId,{x:e.clientX-rect.left,y:e.clientY-rect.top});
+   if(pointers.size===2&&pinch){
+     const pts=[...pointers.values()];
+     e.preventDefault();
+     setZoom(pinch.zoom*distance(pts[0],pts[1])/Math.max(1,pinch.distance),
+       (pts[0].x+pts[1].x)/2,(pts[0].y+pts[1].y)/2);
+   }else if(pointers.size===1&&drag&&zoom>1){
+     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+     if(Math.abs(dx)+Math.abs(dy)>4){
+       drag.moved=true;e.preventDefault();
+       viewport.scrollLeft=drag.left-dx;
+       viewport.scrollTop=drag.top-dy;
+     }
+   }
+ },{passive:false});
+ const finishPointer=e=>{
+   if(drag&&drag.moved)suppressClickUntil=Date.now()+350;
+   pointers.delete(e.pointerId);
+   if(pointers.size<2)pinch=null;
+   if(!pointers.size)drag=null;
+ };
+ viewport.addEventListener('pointerup',finishPointer);
+ viewport.addEventListener('pointercancel',finishPointer);
+ viewport.addEventListener('click',e=>{
+   if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}
+ },true);
+ viewport.addEventListener('wheel',e=>{
+   if(e.ctrlKey){
+     e.preventDefault();
+     const rect=viewport.getBoundingClientRect();
+     setZoom(zoom+(e.deltaY<0?.15:-.15),e.clientX-rect.left,e.clientY-rect.top);
+   }
+ },{passive:false});
 });
 function renderBookMenu(query=''){
  const page=getVisibleBookPage(),term=String(query||'').trim().toLocaleLowerCase('es');
