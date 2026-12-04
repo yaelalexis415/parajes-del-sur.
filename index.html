@@ -71,8 +71,30 @@ body{background:#edf2f6;color:var(--book-ink)}
 .coming-card h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:7px 0 12px;color:#173c54}.coming-card p{line-height:1.55;color:#567080;max-width:48ch}.coming-mark{position:absolute;right:18px;top:8px;font-size:6rem;font-weight:900;color:#eaf2f6;line-height:1}
 .coming-status{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:999px;background:#fff4d8;color:#856018;font-size:.75rem;font-weight:800}
 @media(max-width:600px){:root{--book-top:62px;--book-tabs:46px}.book-header{gap:7px;padding:7px 9px}.book-menu-button{flex-basis:38px;width:38px;height:38px;font-size:23px}.book-logo{width:38px;height:38px}.book-brand{min-width:0;gap:8px}.book-brand strong{font-size:.9rem}.book-brand small{font-size:.64rem}.book-tabs button{padding:8px 11px;font-size:.8rem}.arecas-page-wrap{padding:10px 8px 24px}.arecas-map-viewport{max-height:calc(100dvh - 195px)}.arecas-results{grid-template-columns:1fr 1fr}.arecas-result{gap:7px;padding:8px}.arecas-result span{font-size:.72rem}}
-</style></head><body><!-- ENCABEZADO: identidad y acceso al buscador -->
-<header class="book-header"><button type="button" class="book-menu-button" id="menuBtn" aria-label="Buscar territorios" title="Buscar territorios">☰</button><div class="book-brand"><div class="book-logo">PS</div><div><strong>Parajes del Sur</strong><small>Libro digital de territorios</small></div></div></header><nav class="book-tabs" id="bookTabs" aria-label="Páginas de territorios"><button type="button" data-page="0" class="active">Parajes del Sur</button><button type="button" data-page="1">Arecas 1 y 2</button><button type="button" data-page="2">Cerradas del Sur</button><button type="button" data-page="3">Cerradas de San Pedro</button></nav>
+</style>
+<style id="device-features-css">
+.header-actions{display:flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
+.header-action{border:1px solid #ffffff55;border-radius:9px;background:#ffffff18;color:#fff;padding:8px 10px;font-size:.78rem;font-weight:750;white-space:nowrap;cursor:pointer}
+.feature-modal{position:fixed;inset:0;z-index:500;background:#071b29aa;display:none;align-items:center;justify-content:center;padding:14px}
+.feature-modal.open{display:flex}
+.feature-card{width:min(100%,560px);max-height:90dvh;overflow:auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 18px 60px #0005;color:#183346}
+.feature-card h2{font-size:1.16rem;margin:0 0 8px}.feature-card p{line-height:1.45}.feature-card label{display:block;font-size:.86rem;font-weight:700;margin-top:9px}.feature-card input,.feature-card select{margin:4px 0 8px}.feature-card .feature-hint{font-size:.8rem;color:#5b7180}.feature-card .feature-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.feature-card .feature-row button{flex:1 1 140px}.feature-card button:disabled,.feature-card select:disabled{opacity:.5;cursor:not-allowed}.feature-card .feature-danger{background:#a33c3c;color:#fff}.feature-card .feature-status{min-height:1.35em;color:#236b49;font-size:.84rem;margin:8px 0}.feature-card .feature-lock{background:#fff5d9;border:1px solid #f0d98d;border-radius:10px;padding:9px 11px;font-size:.83rem;color:#6b541b}
+html[data-local-theme="green"] .book-header,html[data-local-theme="green"] .book-tabs{background:#215c49!important}
+html[data-local-theme="green"] .book-logo{color:#215c49!important}
+html[data-local-theme="green"] button:not(.secondary),html[data-local-theme="green"] .territory .maplink{background:#28765a!important}
+html[data-local-theme="green"] .book-page{background:#eef6f1!important}
+html[data-local-theme="violet"] .book-header,html[data-local-theme="violet"] .book-tabs{background:#514071!important}
+html[data-local-theme="violet"] .book-logo{color:#514071!important}
+html[data-local-theme="violet"] button:not(.secondary),html[data-local-theme="violet"] .territory .maplink{background:#70559a!important}
+html[data-local-theme="violet"] .book-page{background:#f4f0f8!important}
+html[data-local-theme="dark"] .book-header,html[data-local-theme="dark"] .book-tabs{background:#202a33!important}
+html[data-local-theme="dark"] .book-page{background:#e8edf1!important}
+html[data-local-text="large"]{font-size:1.07rem}
+html[data-local-text="larger"]{font-size:1.14rem}
+@media(max-width:600px){.header-actions{gap:4px}.header-action{padding:7px 8px;font-size:.68rem}.feature-modal{padding:8px}.feature-card{padding:13px}}
+</style>
+</head><body><!-- ENCABEZADO: identidad y acceso al buscador -->
+<header class="book-header"><button type="button" class="book-menu-button" id="menuBtn" aria-label="Buscar territorios" title="Buscar territorios">☰</button><div class="book-brand"><div class="book-logo">PS</div><div><strong>Parajes del Sur</strong><small>Libro digital de territorios</small></div></div><div class="header-actions"><button type="button" class="header-action" id="adminBtn" title="Acceso de administrador">🔐 Admin</button><button type="button" class="header-action" id="customizeBtn" title="Personalizar este dispositivo">🎨 Personalizar</button></div></header><nav class="book-tabs" id="bookTabs" aria-label="Páginas de territorios"><button type="button" data-page="0" class="active">Parajes del Sur</button><button type="button" data-page="1">Arecas 1 y 2</button><button type="button" data-page="2">Cerradas del Sur</button><button type="button" data-page="3">Cerradas de San Pedro</button></nav>
 <!-- CONTENIDO PRINCIPAL: una página por cada conjunto de planos -->
 <div class="book-track" id="bookTrack">
 <!-- PÁGINA 1: plano general de Parajes del Sur -->
@@ -1583,6 +1605,242 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
+})();
+
+</script>
+
+<div class="feature-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <section class="feature-card">
+  <div class="drawerhead"><h2 id="adminTitle">🔐 Administración de coordenadas</h2><button type="button" class="secondary" id="closeAdmin">Cerrar ✕</button></div>
+  <div id="adminGate">
+   <p class="feature-hint">Esta sección permite modificar las ubicaciones de los territorios.</p>
+   <label for="adminPin">PIN de administrador</label><input id="adminPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Ingresa tu PIN">
+   <div class="feature-row"><button type="button" id="verifyAdminPin">Entrar</button></div><div class="feature-status" id="adminPinStatus">Ingresa el PIN de administrador.</div>
+  </div>
+  <div id="adminPanel" class="hide">
+   <p class="feature-lock">Los cambios se guardan en este teléfono/navegador. Para compartir coordenadas entre todos los usuarios se necesita conectar la aplicación a un servidor.</p>
+   <label for="coordinatePage">Página</label>
+   <select id="coordinatePage"><option value="0">Parajes del Sur</option><option value="1">Arecas 1 y 2</option><option value="2">Cerradas del Sur</option><option value="3">Cerradas de San Pedro</option></select>
+   <label for="coordinateTerritory">Territorio</label><select id="coordinateTerritory"></select>
+   <div class="feature-hint" id="coordinateLabel"></div>
+   <label for="coordinateLat">Latitud</label><input id="coordinateLat" type="number" step="any" inputmode="decimal">
+   <label for="coordinateLon">Longitud</label><input id="coordinateLon" type="number" step="any" inputmode="decimal">
+   <div class="feature-row"><button type="button" id="saveCoordinates">Guardar coordenadas</button><button type="button" class="secondary" id="exportCoordinates">Exportar cambios</button></div>
+   <label class="btn secondary" for="importCoordinates" style="display:block;text-align:center;margin-top:8px">Importar cambios de coordenadas<input id="importCoordinates" type="file" accept="application/json" hidden></label>
+   <div class="feature-status" id="coordinateStatus"></div>
+   <div class="feature-row"><button type="button" class="secondary" id="toggleChangePin">Cambiar PIN</button></div>
+   <div id="changePinPanel" class="hide">
+    <label for="newAdminPin">Nuevo PIN (6 a 12 dígitos)</label><input id="newAdminPin" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password">
+    <label for="confirmAdminPin">Confirmar nuevo PIN</label><input id="confirmAdminPin" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password">
+    <div class="feature-row"><button type="button" id="saveNewPin">Guardar nuevo PIN</button></div><div class="feature-status" id="changePinStatus"></div>
+   </div>
+  </div>
+ </section>
+</div>
+<div class="feature-modal" id="preferencesModal" role="dialog" aria-modal="true" aria-labelledby="preferencesTitle">
+ <section class="feature-card">
+  <div class="drawerhead"><h2 id="preferencesTitle">🎨 Personalizar mi teléfono</h2><button type="button" class="secondary" id="closePreferences">Cerrar ✕</button></div>
+  <p class="feature-hint">Elige cómo quieres ver la aplicación. Estos ajustes solo se guardan en este dispositivo y no cambian la página de los demás.</p>
+  <div id="customizeRequirement" class="feature-lock">Necesitas 5 notas guardadas para desbloquear la personalización.</div>
+  <label for="deviceTheme">Color de la aplicación</label><select id="deviceTheme"><option value="blue">Azul original</option><option value="green">Verde</option><option value="violet">Violeta</option><option value="dark">Oscuro</option></select>
+  <label for="deviceTextSize">Tamaño del texto</label><select id="deviceTextSize"><option value="normal">Normal</option><option value="large">Grande</option><option value="larger">Muy grande</option></select>
+  <div class="feature-row"><button type="button" id="savePreferences">Guardar personalización</button><button type="button" class="secondary" id="resetPreferences">Restablecer</button></div>
+  <div class="feature-status" id="preferencesStatus"></div>
+ </section>
+</div>
+
+<script>
+/* Administración local de coordenadas y personalización por dispositivo. */
+(function(){
+  'use strict';
+  const COORD_STORE='parajes_sur_coordinate_overrides_v1';
+  const PREF_STORE='parajes_sur_device_preferences_v1';
+  const PIN_STORE='parajes_sur_admin_pin_v1';
+  const INITIAL_PIN_SALT='1t3+uqOjy5XF36tfaA2dRQ==';
+  const INITIAL_PIN_HASH_REAL='lmy6dm8hxaG/mPkeKd5crC1C1MyeCdcYnl0s5UvsRYI=';
+  const $id=id=>document.getElementById(id);
+  const enc=new TextEncoder();
+  let coordOverrides={};
+  let preferences={theme:'blue',text:'normal'};
+  let unlocked=false, unlockTimer=null, badAttempts=0, lockUntil=0;
+
+  function bytesToBase64(bytes){let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary);}
+  function base64ToBytes(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0));}
+  async function derivePinHash(pin,salt){
+    if(!window.crypto || !crypto.subtle) throw new Error('Este navegador no permite validar el PIN de forma segura. Abre la aplicación en un navegador actualizado.');
+    const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},key,256);
+    return new Uint8Array(bits);
+  }
+  async function verifyPin(pin){
+    let saved=null;
+    try{saved=JSON.parse(localStorage.getItem(PIN_STORE)||'null')}catch(e){}
+    const salt=saved?.salt?base64ToBytes(saved.salt):base64ToBytes(INITIAL_PIN_SALT);
+    const expected=saved?.hash?base64ToBytes(saved.hash):base64ToBytes(INITIAL_PIN_HASH_REAL);
+    const actual=await derivePinHash(pin,salt);
+    if(actual.length!==expected.length)return false;
+    let diff=0;for(let i=0;i<actual.length;i++)diff|=actual[i]^expected[i];
+    return diff===0;
+  }
+  async function saveNewPin(pin){
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    const hash=await derivePinHash(pin,salt);
+    localStorage.setItem(PIN_STORE,JSON.stringify({salt:bytesToBase64(salt),hash:bytesToBase64(hash)}));
+  }
+
+  function getRows(page){
+    if(page===0)return (typeof DATA!=='undefined'?DATA:[]).map(d=>({id:'PS:'+d.key,label:'Parajes del Sur · '+d.key+' · '+d.street,item:d}));
+    if(page===1)return (window.ARECAS_MENU_DATA||[]).map(d=>({id:'AR:'+(d.id||d.section+'-'+d.key),label:d.section+' · '+d.key+' · '+d.street,item:d}));
+    if(page===2)return (window.CERRADAS_MENU_DATA||[]).map(d=>({id:'CS:'+d.noteKey,label:'Cerradas del Sur · Etapa '+d.stage+' · '+d.key+' · '+d.street,item:d}));
+    if(page===3)return (window.SAN_PEDRO_MENU_DATA||[]).map(d=>({id:'SP:'+d.noteKey,label:'Cerradas de San Pedro · Etapa '+d.stage+' · '+d.key+' · '+d.street,item:d}));
+    return [];
+  }
+  function allRows(){return [0,1,2,3].flatMap(getRows);}
+  function applyCoordinateOverrides(){
+    const index=new Map(allRows().map(row=>[row.id,row.item]));
+    Object.entries(coordOverrides).forEach(([id,coords])=>{
+      const row=index.get(id);if(!row)return;
+      const lat=Number(coords.lat),lon=Number(coords.lon);
+      if(Number.isFinite(lat)&&Number.isFinite(lon)){row.lat=lat;row.lon=lon;}
+    });
+  }
+  function loadSavedData(){
+    try{const v=JSON.parse(localStorage.getItem(COORD_STORE)||'{}');if(v&&typeof v==='object')coordOverrides=v;}catch(e){coordOverrides={};}
+    try{const v=JSON.parse(localStorage.getItem(PREF_STORE)||'{}');if(v&&typeof v==='object')preferences={...preferences,...v};}catch(e){}
+    applyCoordinateOverrides();applyPreferences();
+  }
+  function noteCount(){
+    return Object.values((typeof state!=='undefined'&&state.notes)||{}).filter(v=>typeof v==='string'&&v.trim()).length;
+  }
+  function updateUnlockStatus(){
+    const n=noteCount(),remaining=Math.max(0,5-n);
+    const message=$id('customizeRequirement');
+    const save=$id('savePreferences');
+    const theme=$id('deviceTheme'),scale=$id('deviceTextSize');
+    if(message)message.textContent=n>=5?`¡Desbloqueado! Tienes ${n} notas guardadas en este teléfono.`:`Necesitas ${remaining} nota${remaining===1?'':'s'} más. Llevas ${n} de 5 notas.`;
+    if(save)save.disabled=n<5;
+    if(theme)theme.disabled=n<5;
+    if(scale)scale.disabled=n<5;
+    const btn=$id('customizeBtn');if(btn)btn.title=n>=5?'Personalizar este teléfono':`Agrega ${remaining} nota(s) más para desbloquear`;
+  }
+  function applyPreferences(){
+    const themes=['blue','green','violet','dark'];
+    const sizes=['normal','large','larger'];
+    if(!themes.includes(preferences.theme))preferences.theme='blue';
+    if(!sizes.includes(preferences.text))preferences.text='normal';
+    document.documentElement.dataset.localTheme=preferences.theme;
+    document.documentElement.dataset.localText=preferences.text;
+  }
+  function openPreferences(){
+    const theme=$id('deviceTheme'),scale=$id('deviceTextSize');
+    if(theme)theme.value=preferences.theme;if(scale)scale.value=preferences.text;
+    updateUnlockStatus();$id('preferencesModal').classList.add('open');
+  }
+  function savePreferences(){
+    if(noteCount()<5){updateUnlockStatus();return;}
+    preferences={theme:$id('deviceTheme').value,text:$id('deviceTextSize').value};
+    localStorage.setItem(PREF_STORE,JSON.stringify(preferences));applyPreferences();
+    $id('preferencesStatus').textContent='Personalización guardada solamente en este teléfono y navegador.';
+  }
+  function populateTerritories(){
+    const page=Number($id('coordinatePage').value),rows=getRows(page),select=$id('coordinateTerritory');
+    select.innerHTML=rows.map(r=>`<option value="${escapeHtml(r.id)}">${escapeHtml(r.label)}</option>`).join('');
+    fillCoordinateFields();
+  }
+  function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+  function selectedCoordinateRow(){return getRows(Number($id('coordinatePage').value)).find(r=>r.id===$id('coordinateTerritory').value)||null;}
+  function fillCoordinateFields(){
+    const row=selectedCoordinateRow();if(!row)return;
+    $id('coordinateLat').value=row.item.lat??'';$id('coordinateLon').value=row.item.lon??'';
+    $id('coordinateLabel').textContent=row.label;
+  }
+  function saveCoordinates(){
+    const row=selectedCoordinateRow();if(!row){$id('coordinateStatus').textContent='Selecciona un territorio.';return;}
+    const lat=Number($id('coordinateLat').value),lon=Number($id('coordinateLon').value);
+    if(!Number.isFinite(lat)||lat < -90||lat>90||!Number.isFinite(lon)||lon < -180||lon>180){$id('coordinateStatus').textContent='Revisa las coordenadas. Latitud: −90 a 90; longitud: −180 a 180.';return;}
+    row.item.lat=lat;row.item.lon=lon;coordOverrides[row.id]={lat,lon};
+    localStorage.setItem(COORD_STORE,JSON.stringify(coordOverrides));
+    $id('coordinateStatus').textContent='Coordenadas guardadas en este dispositivo.';
+    window.dispatchEvent(new CustomEvent('coordinatesupdated',{detail:{id:row.id,lat,lon}}));
+  }
+  function exportCoordinates(){
+    const blob=new Blob([JSON.stringify({version:1,coordinates:coordOverrides},null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='coordenadas_parajes_sur.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  async function importCoordinates(file){
+    try{
+      const data=JSON.parse(await file.text()),coords=data.coordinates||data;
+      if(!coords||typeof coords!=='object'||Array.isArray(coords))throw new Error('Formato no válido');
+      const valid={};
+      Object.entries(coords).forEach(([id,c])=>{const lat=Number(c.lat),lon=Number(c.lon);if(Number.isFinite(lat)&&lat>=-90&&lat<=90&&Number.isFinite(lon)&&lon>=-180&&lon<=180)valid[id]={lat,lon};});
+      coordOverrides={...coordOverrides,...valid};localStorage.setItem(COORD_STORE,JSON.stringify(coordOverrides));applyCoordinateOverrides();fillCoordinateFields();
+      $id('coordinateStatus').textContent=`Se importaron ${Object.keys(valid).length} ubicaciones en este dispositivo.`;
+    }catch(e){$id('coordinateStatus').textContent='No se pudo importar el archivo de coordenadas.';}
+  }
+  function openAdmin(){
+    $id('adminModal').classList.add('open');
+    if(unlocked){showAdminPanel();return;}
+    $id('adminGate').classList.remove('hide');$id('adminPanel').classList.add('hide');$id('adminPin').value='';$id('adminPinStatus').textContent='Ingresa el PIN de administrador.';
+    setTimeout(()=>$id('adminPin').focus(),80);
+  }
+  function showAdminPanel(){
+    unlocked=true;$id('adminGate').classList.add('hide');$id('adminPanel').classList.remove('hide');
+    populateTerritories();touchAdminSession();
+  }
+  function touchAdminSession(){
+    clearTimeout(unlockTimer);unlockTimer=setTimeout(()=>{unlocked=false;$id('adminModal').classList.remove('open');$id('adminPanel').classList.add('hide');$id('adminGate').classList.remove('hide');},5*60*1000);
+  }
+  async function checkAdminPin(){
+    const now=Date.now();if(now<lockUntil){$id('adminPinStatus').textContent='Demasiados intentos. Intenta de nuevo en unos segundos.';return;}
+    const pin=$id('adminPin').value.trim();
+    if(!/^\d{6,12}$/.test(pin)){$id('adminPinStatus').textContent='El PIN debe tener entre 6 y 12 dígitos.';return;}
+    $id('adminPinStatus').textContent='Verificando…';
+    try{
+      if(await verifyPin(pin)){badAttempts=0;showAdminPanel();}
+      else{badAttempts++;if(badAttempts>=5){lockUntil=Date.now()+30000;badAttempts=0;}$id('adminPinStatus').textContent='PIN incorrecto. Intenta nuevamente.';}
+    }catch(err){$id('adminPinStatus').textContent=err.message||'No se pudo validar el PIN.';}
+  }
+  function closeAdmin(){
+    $id('adminModal').classList.remove('open');clearTimeout(unlockTimer);unlocked=false;
+    $id('adminPanel').classList.add('hide');$id('adminGate').classList.remove('hide');
+  }
+  function showPinChange(){
+    const p=$id('changePinPanel');p.classList.toggle('hide');$id('newAdminPin').value='';$id('confirmAdminPin').value='';$id('changePinStatus').textContent='';
+  }
+  async function changeAdminPin(){
+    const a=$id('newAdminPin').value.trim(),b=$id('confirmAdminPin').value.trim();
+    if(!/^\d{6,12}$/.test(a)){$id('changePinStatus').textContent='Usa entre 6 y 12 dígitos.';return;}
+    if(a!==b){$id('changePinStatus').textContent='Los PIN no coinciden.';return;}
+    try{await saveNewPin(a);$id('changePinStatus').textContent='PIN actualizado en este dispositivo. Guarda el nuevo PIN.';$id('changePinPanel').classList.add('hide');}
+    catch(e){$id('changePinStatus').textContent=e.message;}
+  }
+
+  function init(){
+    loadSavedData();
+    $id('adminBtn').addEventListener('click',openAdmin);
+    $id('customizeBtn').addEventListener('click',openPreferences);
+    $id('closeAdmin').addEventListener('click',closeAdmin);
+    $id('closePreferences').addEventListener('click',()=>$id('preferencesModal').classList.remove('open'));
+    $id('adminModal').addEventListener('click',e=>{if(e.target===$id('adminModal'))closeAdmin();});
+    $id('preferencesModal').addEventListener('click',e=>{if(e.target===$id('preferencesModal'))$id('preferencesModal').classList.remove('open');});
+    $id('verifyAdminPin').addEventListener('click',checkAdminPin);
+    $id('adminPin').addEventListener('keydown',e=>{if(e.key==='Enter')checkAdminPin();});
+    $id('coordinatePage').addEventListener('change',populateTerritories);
+    $id('coordinateTerritory').addEventListener('change',fillCoordinateFields);
+    $id('saveCoordinates').addEventListener('click',()=>{saveCoordinates();touchAdminSession();});
+    $id('exportCoordinates').addEventListener('click',()=>{exportCoordinates();touchAdminSession();});
+    $id('importCoordinates').addEventListener('change',e=>{if(e.target.files[0])importCoordinates(e.target.files[0]);touchAdminSession();e.target.value='';});
+    $id('toggleChangePin').addEventListener('click',showPinChange);
+    $id('saveNewPin').addEventListener('click',changeAdminPin);
+    $id('savePreferences').addEventListener('click',savePreferences);
+    $id('resetPreferences').addEventListener('click',()=>{if(noteCount()<5){updateUnlockStatus();return;}preferences={theme:'blue',text:'normal'};localStorage.setItem(PREF_STORE,JSON.stringify(preferences));applyPreferences();$id('deviceTheme').value='blue';$id('deviceTextSize').value='normal';$id('preferencesStatus').textContent='Se restableció el diseño original en este teléfono.';});
+    const basePersist=typeof persist==='function'?persist:null;
+    if(basePersist){
+      try{persist=function(){const result=basePersist.apply(this,arguments);updateUnlockStatus();return result;};}catch(e){}
+    }
+    updateUnlockStatus();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
 </script>
