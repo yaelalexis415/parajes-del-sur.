@@ -1779,7 +1779,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   fillSecretThemes();
  }
  function openPreferences(){
-  if(savedNoteCount()<5){toast('Personalización secreta',`Necesitas 5 notas guardadas. Llevas ${savedNoteCount()} de 5.`,'🔒');return;}
+  if(completedCount()<5){toast('Personalización secreta',`Completa 5 revisitas para desbloquearla. Llevas ${completedCount()} de 5.`,'🔒');return;}
   fillSettings();$('preferencesModal').classList.add('open');
  }
  function savePreferences(){
@@ -1792,8 +1792,8 @@ button:disabled { cursor: not-allowed; opacity: .5; }
  }
  function resetPreferences(){preferences={theme:'blue',header:'blue',heading:'teal',text:'normal',textColor:'default',background:'cloud',mode:'light',secretTheme:'none'};localStorage.setItem(PREF_STORE,JSON.stringify(preferences));applyPreferences();fillSettings();$('preferencesModal').classList.remove('open');toast('Diseño restablecido','Volviste al estilo original.','↩️');}
  function showSecretDiscovery(){
-  if(savedNoteCount()<5){toast('Casi lo descubres',`Guarda 5 notas para desbloquearlo. Llevas ${savedNoteCount()} de 5.`,'🥚');return;}
-  if(localStorage.getItem(SECRET_STORE)==='yes'){openPreferences();return;}
+  if(completedCount()<5)return;
+  if(localStorage.getItem(SECRET_STORE)==='yes')return;
   localStorage.setItem(SECRET_STORE,'yes');$('secretMessageModal').classList.add('open');
  }
  function welcome(){
@@ -1826,11 +1826,14 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   $('welcomeSave').addEventListener('click',()=>saveWelcome(false));$('welcomeSkip').addEventListener('click',()=>saveWelcome(true));
   $('welcomeName').addEventListener('keydown',e=>{if(e.key==='Enter')saveWelcome(false)});
   $('welcomeModal').addEventListener('click',e=>{if(e.target===$('welcomeModal'))saveWelcome(true)});
+  // El mensaje secreto se desbloquea al completar cinco revisitas, no al tocar el logotipo.
+  // El logotipo conserva el gesto de cinco toques únicamente para abrir la personalización ya desbloqueada.
   let taps=0,timer=null;const logo=$('secretCustomizeTrigger');
-  if(logo)logo.addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=5){taps=0;showSecretDiscovery();}});
-  // El resumen se actualiza al guardar o importar notas; el hook no altera el almacenamiento original.
-  const saveButton=$('saveNote');if(saveButton)saveButton.addEventListener('click',()=>setTimeout(()=>{checkBadges(true);renderProgress();fillSettings();},30));
-  const importer=$('import');if(importer)importer.addEventListener('change',()=>setTimeout(()=>{checkBadges(true);renderProgress();fillSettings();},350));
+  if(logo)logo.addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=5){taps=0;if(completedCount()>=5){if(localStorage.getItem(SECRET_STORE)==='yes')openPreferences();else showSecretDiscovery();}else toast('Personalización secreta',`Completa 5 revisitas para descubrirla. Llevas ${completedCount()} de 5.`,'🔒');}});
+  // El resumen y el desbloqueo se revisan al guardar o importar notas.
+  const refreshAfterNotes=()=>setTimeout(()=>{checkBadges(true);renderProgress();fillSettings();showSecretDiscovery();},50);
+  const saveButton=$('saveNote');if(saveButton)saveButton.addEventListener('click',refreshAfterNotes);
+  const importer=$('import');if(importer)importer.addEventListener('change',()=>setTimeout(()=>{checkBadges(true);renderProgress();fillSettings();showSecretDiscovery();},350));
   // Animación al entrar a cada página, solo cuando cambia la página seleccionada.
   const track=$('bookTrack');let last=-1,raf=false;
   const animatePage=()=>{raf=false;const index=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));if(index!==last){last=index;const page=track.querySelectorAll('.book-page')[index];if(page){page.classList.remove('page-arrive');void page.offsetWidth;page.classList.add('page-arrive');}}};
@@ -1838,6 +1841,8 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   // Vibración breve opcional al tocar una zona de territorio.
   track.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const target=e.target; if(target&&target.closest&&target.closest('.hotspot,.arecas-link,.cs-hit,.sp-link')){if(navigator.vibrate)navigator.vibrate(12);}},{passive:true,capture:true});
   checkBadges(false);renderProgress();fillSettings();
+  // Si el dispositivo ya tenía cinco revisitas completadas, muestra el mensaje al abrir la app.
+  if(completedCount()>=5&&localStorage.getItem(SECRET_STORE)!=='yes')setTimeout(showSecretDiscovery,900);
   setTimeout(welcome,650);
  }
  window.__refreshParajesProgress=function(show=true){checkBadges(show);renderProgress();fillSettings();};
