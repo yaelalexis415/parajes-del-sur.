@@ -1213,4 +1213,340 @@ button:disabled { cursor: not-allowed; opacity: .5; }
  card.querySelectorAll('.sp-link').forEach(a=>a.addEventListener('click',e=>{if(!card.classList.contains('touch-on'))e.preventDefault();},true));
 })();
 </script>
+<style>/* UI para mostrar notas y marcadores; estilos completos activados desde el script. */ .notes-toolbar{display:flex;align-items:center;gap:8px;margin:10px 0 12px}</style>
+<script>
+/* Funciones visuales adicionales para consultar notas desde cada plano. */
+(function(){
+  'use strict';
+
+  const pageNames = ['Parajes del Sur', 'Arecas 1 y 2', 'Cerradas del Sur', 'Cerradas de San Pedro'];
+  const panels = new Map();
+  const toggles = new Map();
+  const mapLayers = new Map();
+
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+  function pageRows(page){
+    if(page===0) return (window.DATA || DATA || []).map(d=>({value:d.key,label:`Territorio ${d.key}`,subtitle:d.street}));
+    if(page===1) return (window.ARECAS_MENU_DATA || []).map(d=>({value:(d.section==='Arecas 1'?'A1':'A2')+'-'+d.key,label:`${d.section} · ${d.key}`,subtitle:d.street}));
+    if(page===2) return (window.CERRADAS_MENU_DATA || []).map(d=>({value:d.noteKey,label:`Etapa ${d.stage} · ${d.key}`,subtitle:d.street}));
+    if(page===3) return (window.SAN_PEDRO_MENU_DATA || []).map(d=>({value:d.noteKey,label:`Etapa ${d.stage} · ${d.key}`,subtitle:d.street}));
+    return [];
+  }
+
+  function noteValue(key){
+    const value = state && state.notes ? state.notes[key] : '';
+    return typeof value === 'string' ? value.trim() : '';
+  }
+
+  function savedRows(page){
+    return pageRows(page).filter(row=>noteValue(row.value)).map(row=>({...row,note:noteValue(row.value)}));
+  }
+
+  function openNoteEditor(page,key){
+    window.__notePageIndex = page;
+    if(typeof openNote === 'function') openNote(key);
+  }
+
+  function createPanel(page,anchor,position){
+    const toolbar = document.createElement('div');
+    toolbar.className = 'notes-toolbar';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'notes-toggle-btn';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.textContent = '📌 Mostrar notas (0)';
+    toolbar.appendChild(toggle);
+
+    const panel = document.createElement('section');
+    panel.className = 'notes-panel';
+    panel.hidden = true;
+    panel.setAttribute('aria-label',`Notas guardadas de ${pageNames[page]}`);
+    panel.innerHTML = '<div class="notes-panel-head"><div><h3>Notas guardadas</h3><p>Solo se muestran las notas de esta página.</p></div><span class="notes-count"></span></div><div class="notes-list"></div>';
+
+    if(position==='append') anchor.appendChild(toolbar);
+    else if(position==='after') anchor.insertAdjacentElement('afterend',toolbar);
+    else if(position==='before') anchor.insertAdjacentElement('beforebegin',toolbar);
+
+    toggle.addEventListener('click',()=>{
+      const show = panel.hidden;
+      panel.hidden = !show;
+      toggle.classList.toggle('is-on',show);
+      toggle.setAttribute('aria-expanded',String(show));
+      renderPage(page);
+      if(!show) closeViewer();
+    });
+    panels.set(page,panel);
+    toggles.set(page,toggle);
+    return panel;
+  }
+
+  function ensurePanel(page){
+    if(panels.has(page)) return panels.get(page);
+    let anchor, pos;
+    if(page===0){
+      anchor=document.querySelector('#page-parajes .map-panel'); pos='after';
+    } else if(page===1){
+      anchor=document.querySelector('#page-arecas .arecas-hint'); pos='after';
+    } else if(page===2){
+      anchor=document.querySelector('#page-cerradas-sur .arecas-heading'); pos='after';
+    } else {
+      anchor=document.querySelector('#page-cerradas-san-pedro .arecas-heading'); pos='after';
+    }
+    if(!anchor) return null;
+    const panel=createPanel(page,anchor,pos);
+    if(page===2 || page===3){
+      const wrap=document.querySelector(`#${page===2?'page-cerradas-sur':'page-cerradas-san-pedro'} .cs-page-wrap`);
+      if(wrap) wrap.appendChild(panel);
+    } else {
+      anchor.insertAdjacentElement('afterend',panel);
+    }
+    return panel;
+  }
+
+  function configureArecasKeys(){
+    const rows=window.ARECAS_MENU_DATA||[];
+    const shapes=[...document.querySelectorAll('#arecasStage svg .arecas-hit')];
+    shapes.forEach((shape,index)=>{
+      const row=rows[index];
+      if(row) shape.dataset.noteKey=(row.section==='Arecas 1'?'A1':'A2')+'-'+row.key;
+    });
+  }
+
+  function polygonCenter(pointsText){
+    const points=String(pointsText||'').trim().split(/[\s]+/).map(token=>token.split(',').map(Number)).filter(pair=>pair.length===2&&Number.isFinite(pair[0])&&Number.isFinite(pair[1]));
+    if(points.length<3) return null;
+    let area2=0,cx=0,cy=0;
+    for(let i=0;i<points.length;i++){
+      const [x1,y1]=points[i], [x2,y2]=points[(i+1)%points.length];
+      const cross=x1*y2-x2*y1;
+      area2+=cross; cx+=(x1+x2)*cross; cy+=(y1+y2)*cross;
+    }
+    if(Math.abs(area2)<0.0001){
+      const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+      return {x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2};
+    }
+    return {x:cx/(3*area2),y:cy/(3*area2)};
+  }
+
+  function shapeCenter(shape){
+    if(shape.hasAttribute('points')) return polygonCenter(shape.getAttribute('points'));
+    const x=Number(shape.getAttribute('x')||0), y=Number(shape.getAttribute('y')||0);
+    const w=Number(shape.getAttribute('width')||0), h=Number(shape.getAttribute('height')||0);
+    if(w||h) return {x:x+w/2,y:y+h/2};
+    return null;
+  }
+
+  function ensurePinLayer(host){
+    let layer=host.querySelector(':scope > .notes-pin-layer');
+    if(!layer){
+      layer=document.createElement('div');
+      layer.className='notes-pin-layer';
+      layer.setAttribute('aria-label','Marcadores de notas');
+      host.appendChild(layer);
+    }
+    return layer;
+  }
+
+  function mapDefinitions(page){
+    if(page===0) return [{host:document.getElementById('mapstage'),selector:'#hotspots .hotspot',key:shape=>shape.dataset.key}];
+    if(page===1) return [{host:document.getElementById('arecasStage'),selector:'svg .arecas-hit',key:shape=>shape.dataset.noteKey}];
+    if(page===2) return [...document.querySelectorAll('#page-cerradas-sur .cs-map-stage')].map(host=>({host,selector:'svg .cs-hit',key:shape=>shape.dataset.key}));
+    if(page===3) return [{host:document.querySelector('#page-cerradas-san-pedro .sp-map-stage'),selector:'svg .cs-hit',key:shape=>shape.dataset.key}];
+    return [];
+  }
+
+  function showNoteViewer(page,row){
+    const viewer=document.getElementById('notesViewer');
+    document.getElementById('notesViewerTitle').textContent=row.label;
+    document.getElementById('notesViewerMeta').textContent=pageNames[page]+(row.subtitle?' · '+row.subtitle:'');
+    document.getElementById('notesViewerText').textContent=row.note;
+    viewer.dataset.page=String(page);
+    viewer.dataset.key=row.value;
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden','false');
+  }
+
+  function closeViewer(){
+    const viewer=document.getElementById('notesViewer');
+    if(!viewer) return;
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden','true');
+  }
+
+  function renderPins(page,rows){
+    const rowMap=new Map(rows.map(row=>[row.value,row]));
+    mapDefinitions(page).forEach(def=>{
+      if(!def.host) return;
+      const svg=def.host.querySelector('svg');
+      const viewBox=svg && svg.viewBox && svg.viewBox.baseVal;
+      if(!viewBox || !viewBox.width || !viewBox.height) return;
+      const layer=ensurePinLayer(def.host);
+      layer.replaceChildren();
+      def.host.querySelectorAll(def.selector).forEach(shape=>{
+        const key=def.key(shape), row=rowMap.get(key);
+        if(!row) return;
+        const center=shapeCenter(shape);
+        if(!center) return;
+        const pin=document.createElement('button');
+        pin.type='button';
+        pin.className='notes-pin';
+        pin.style.left=(center.x/viewBox.width*100)+'%';
+        pin.style.top=(center.y/viewBox.height*100)+'%';
+        pin.setAttribute('aria-label',`Ver nota de ${row.label}`);
+        pin.title=`Ver nota · ${row.label}`;
+        pin.innerHTML='<span>✎</span>';
+        pin.addEventListener('click',event=>{
+          event.preventDefault(); event.stopPropagation();
+          showNoteViewer(page,row);
+        });
+        layer.appendChild(pin);
+      });
+    });
+  }
+
+  function renderList(page,rows){
+    const panel=ensurePanel(page);
+    if(!panel) return;
+    const list=panel.querySelector('.notes-list');
+    const count=panel.querySelector('.notes-count');
+    count.textContent=`${rows.length} ${rows.length===1?'nota':'notas'}`;
+    list.replaceChildren();
+    if(!rows.length){
+      const empty=document.createElement('div');
+      empty.className='notes-empty';
+      empty.textContent='Todavía no hay notas guardadas en esta página. Usa el botón ＋ para agregar una.';
+      list.appendChild(empty);
+      return;
+    }
+    rows.forEach(row=>{
+      const card=document.createElement('article');
+      card.className='notes-card';
+      const head=document.createElement('div'); head.className='notes-card-head';
+      const title=document.createElement('strong'); title.textContent=row.label;
+      const edit=document.createElement('button'); edit.type='button'; edit.className='notes-edit-btn'; edit.textContent='Editar';
+      edit.addEventListener('click',()=>openNoteEditor(page,row.value));
+      head.append(title,edit);
+      const meta=document.createElement('small'); meta.textContent=row.subtitle||'';
+      const body=document.createElement('p'); body.textContent=row.note;
+      card.append(head,meta,body);
+      list.appendChild(card);
+    });
+  }
+
+  function renderPage(page){
+    const rows=savedRows(page);
+    const toggle=toggles.get(page);
+    const panel=panels.get(page);
+    if(toggle){
+      toggle.textContent=`📌 ${panel && !panel.hidden?'Ocultar':'Mostrar'} notas (${rows.length})`;
+      toggle.classList.toggle('is-on',Boolean(panel && !panel.hidden));
+    }
+    if(panel && !panel.hidden){
+      renderPins(page,rows);
+      renderList(page,rows);
+    } else {
+      mapDefinitions(page).forEach(def=>{
+        if(def.host){const layer=def.host.querySelector(':scope > .notes-pin-layer');if(layer)layer.replaceChildren();}
+      });
+      if(panel) renderList(page,rows);
+    }
+  }
+
+  function renderAll(){[0,1,2,3].forEach(page=>{ensurePanel(page);renderPage(page);});}
+
+  function buildViewer(){
+    const viewer=document.createElement('div');
+    viewer.id='notesViewer'; viewer.className='notes-viewer'; viewer.setAttribute('aria-hidden','true');
+    viewer.innerHTML='<div class="notes-viewer-box" role="dialog" aria-modal="true" aria-labelledby="notesViewerTitle"><div class="notes-viewer-head"><div><span class="notes-viewer-kicker">NOTA DEL TERRITORIO</span><h3 id="notesViewerTitle"></h3><small id="notesViewerMeta"></small></div><button type="button" class="notes-viewer-close" aria-label="Cerrar nota">×</button></div><p id="notesViewerText" class="notes-viewer-text"></p><div class="notes-viewer-actions"><button type="button" class="notes-viewer-edit">Editar nota</button><button type="button" class="notes-viewer-done">Cerrar</button></div></div>';
+    document.body.appendChild(viewer);
+    viewer.addEventListener('click',event=>{if(event.target===viewer)closeViewer();});
+    viewer.querySelector('.notes-viewer-close').addEventListener('click',closeViewer);
+    viewer.querySelector('.notes-viewer-done').addEventListener('click',closeViewer);
+    viewer.querySelector('.notes-viewer-edit').addEventListener('click',()=>{
+      const page=Number(viewer.dataset.page),key=viewer.dataset.key;
+      closeViewer(); openNoteEditor(page,key);
+    });
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeViewer();});
+  }
+
+  function addStyles(){
+    const style=document.createElement('style');
+    style.textContent=`
+      .notes-toolbar{display:flex;align-items:center;gap:8px;margin:10px 0 12px;}
+      .notes-toggle-btn{background:#e8f1f6;color:#174d70;border:1px solid #c7d8e3;border-radius:999px;padding:9px 15px;font-size:.9rem;font-weight:700;box-shadow:0 2px 7px #1231;}
+      .notes-toggle-btn.is-on{background:#175d88;color:#fff;border-color:#175d88;}
+      .notes-panel{background:#fff;border:1px solid #dce7ed;border-radius:14px;padding:14px;margin:12px 0 18px;box-shadow:0 3px 12px #1232;}
+      .notes-panel[hidden]{display:none!important;}
+      .notes-panel-head,.notes-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+      .notes-panel-head h3{margin:0;font-size:1.05rem;color:#174d70;}
+      .notes-panel-head p{margin:3px 0 0;color:#637785;font-size:.82rem;}
+      .notes-count{white-space:nowrap;border-radius:999px;background:#e8f1f6;color:#174d70;padding:5px 10px;font-size:.8rem;font-weight:700;}
+      .notes-list{display:grid;gap:9px;margin-top:12px;}
+      .notes-card{background:#f5f9fb;border:1px solid #deeaef;border-left:4px solid #d59d37;border-radius:10px;padding:11px 12px;}
+      .notes-card-head strong{color:#174d70;}
+      .notes-card small{display:block;color:#687d89;margin-top:3px;}
+      .notes-card p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;color:#263d4b;}
+      .notes-edit-btn{background:#e2edf4;color:#174d70;padding:7px 11px;font-size:.82rem;}
+      .notes-empty{background:#f5f9fb;color:#637785;border-radius:10px;padding:13px;font-size:.9rem;}
+      .notes-pin-layer{position:absolute;inset:0;z-index:16;pointer-events:none;overflow:visible;}
+      .notes-pin{position:absolute;transform:translate(-50%,-50%);width:29px;height:29px;padding:0;border:2px solid #fff;border-radius:50%;background:#d34a42;color:#fff;display:grid;place-items:center;font-size:16px;line-height:1;box-shadow:0 2px 8px #0007;pointer-events:auto;cursor:pointer;}
+      .notes-pin span{display:block;line-height:1;}
+      .notes-pin:focus-visible,.notes-toggle-btn:focus-visible,.notes-edit-btn:focus-visible{outline:3px solid #e4b54d;outline-offset:2px;}
+      .notes-viewer{position:fixed;inset:0;z-index:240;background:#102b3acc;display:none;align-items:center;justify-content:center;padding:18px;}
+      .notes-viewer.open{display:flex;}
+      .notes-viewer-box{width:min(100%,560px);max-height:min(82vh,700px);overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 15px 45px #0018;}
+      .notes-viewer-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;}
+      .notes-viewer-kicker{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:#ad7c24;}
+      .notes-viewer-head h3{margin:4px 0;color:#174d70;font-size:1.25rem;}
+      .notes-viewer-head small{display:block;color:#667a86;line-height:1.4;}
+      .notes-viewer-close{background:#eaf1f5;color:#174d70;width:34px;height:34px;padding:0;border-radius:50%;font-size:24px;line-height:1;}
+      .notes-viewer-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#263d4b;background:#f5f9fb;border-radius:12px;padding:13px;margin:16px 0;}
+      .notes-viewer-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
+      .notes-viewer-actions button{padding:9px 14px;}
+      .notes-viewer-done{background:#e8f1f6;color:#174d70;}
+      @media(max-width:600px){.notes-panel{padding:11px}.notes-pin{width:27px;height:27px;font-size:15px}.notes-viewer{padding:12px}.notes-viewer-box{padding:15px}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function init(){
+    addStyles();
+    buildViewer();
+    configureArecasKeys();
+
+    const p0=document.querySelector('#page-parajes .maptools'); if(p0) createPanel(0,p0,'append');
+    const p1=document.querySelector('#page-arecas .arecas-controls'); if(p1) createPanel(1,p1,'append');
+    const p2=document.querySelector('#page-cerradas-sur .arecas-heading'); if(p2) createPanel(2,p2,'after');
+    const p3=document.querySelector('#page-cerradas-san-pedro .arecas-heading'); if(p3) createPanel(3,p3,'after');
+
+    // Los paneles de las páginas con varios planos se colocan después de todos los mapas.
+    const c2=document.querySelector('#page-cerradas-sur .cs-page-wrap');
+    const c3=document.querySelector('#page-cerradas-san-pedro .cs-page-wrap');
+    if(c2){const panel=panels.get(2);if(panel)c2.appendChild(panel);}
+    if(c3){const panel=panels.get(3);if(panel)c3.appendChild(panel);}
+    const parajesMapPanel=document.querySelector('#page-parajes .map-panel');
+    if(parajesMapPanel && panels.get(0)) parajesMapPanel.insertAdjacentElement('afterend',panels.get(0));
+    const arecasHint=document.querySelector('#page-arecas .arecas-hint');
+    if(arecasHint && panels.get(1)) arecasHint.insertAdjacentElement('afterend',panels.get(1));
+
+    // Parajes: el botón queda en la barra de herramientas del mapa.
+    const parajesToolbar=document.querySelector('#page-parajes .maptools');
+    if(parajesToolbar && !parajesToolbar.contains(toggles.get(0))) parajesToolbar.appendChild(toggles.get(0));
+    // Arecas: la barra de controles ya está justo arriba del mapa.
+    const arecasToolbar=document.querySelector('#page-arecas .arecas-controls');
+    if(arecasToolbar && !arecasToolbar.contains(toggles.get(1))) arecasToolbar.appendChild(toggles.get(1));
+
+    renderAll();
+    const saveButton=document.getElementById('saveNote');
+    if(saveButton) saveButton.addEventListener('click',()=>{setTimeout(renderAll,0);});
+    const importInput=document.getElementById('import');
+    if(importInput) importInput.addEventListener('change',()=>{setTimeout(renderAll,300);});
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+
+</script>
 </body></html>
