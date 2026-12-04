@@ -1374,6 +1374,30 @@ button:disabled { cursor: not-allowed; opacity: .5; }
     viewer.setAttribute('aria-hidden','true');
   }
 
+  function deleteNote(page,key){
+    const existing=noteValue(key);
+    if(!existing) return;
+    const row=pageRows(page).find(item=>item.value===key);
+    const label=row ? row.label : key;
+    const accepted=window.confirm(`¿Eliminar la nota de ${label}?\n\nEsta acción no se puede deshacer.`);
+    if(!accepted) return;
+
+    delete state.notes[key];
+    if(typeof persist==='function') persist();
+    closeViewer();
+    renderAll();
+
+    // Actualiza también los indicadores del buscador/menú si están abiertos.
+    const query=document.getElementById('q');
+    const drawer=document.getElementById('drawer');
+    if(page===0 && typeof render==='function') render(query ? query.value : '');
+    if(drawer && drawer.classList.contains('open') && typeof renderBookMenu==='function'){
+      renderBookMenu(query ? query.value : '');
+    }
+    const noteStatus=document.getElementById('noteStatus');
+    if(noteStatus) noteStatus.textContent=`Nota eliminada de ${label}.`;
+  }
+
   function renderPins(page,rows){
     const rowMap=new Map(rows.map(row=>[row.value,row]));
     mapDefinitions(page).forEach(def=>{
@@ -1424,9 +1448,14 @@ button:disabled { cursor: not-allowed; opacity: .5; }
       card.className='notes-card';
       const head=document.createElement('div'); head.className='notes-card-head';
       const title=document.createElement('strong'); title.textContent=row.label;
+      const actions=document.createElement('div'); actions.className='notes-card-actions';
       const edit=document.createElement('button'); edit.type='button'; edit.className='notes-edit-btn'; edit.textContent='Editar';
       edit.addEventListener('click',()=>openNoteEditor(page,row.value));
-      head.append(title,edit);
+      const remove=document.createElement('button'); remove.type='button'; remove.className='notes-delete-btn'; remove.textContent='Eliminar';
+      remove.setAttribute('aria-label',`Eliminar nota de ${row.label}`);
+      remove.addEventListener('click',()=>deleteNote(page,row.value));
+      actions.append(edit,remove);
+      head.append(title,actions);
       const meta=document.createElement('small'); meta.textContent=row.subtitle||'';
       const body=document.createElement('p'); body.textContent=row.note;
       card.append(head,meta,body);
@@ -1458,7 +1487,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   function buildViewer(){
     const viewer=document.createElement('div');
     viewer.id='notesViewer'; viewer.className='notes-viewer'; viewer.setAttribute('aria-hidden','true');
-    viewer.innerHTML='<div class="notes-viewer-box" role="dialog" aria-modal="true" aria-labelledby="notesViewerTitle"><div class="notes-viewer-head"><div><span class="notes-viewer-kicker">NOTA DEL TERRITORIO</span><h3 id="notesViewerTitle"></h3><small id="notesViewerMeta"></small></div><button type="button" class="notes-viewer-close" aria-label="Cerrar nota">×</button></div><p id="notesViewerText" class="notes-viewer-text"></p><div class="notes-viewer-actions"><button type="button" class="notes-viewer-edit">Editar nota</button><button type="button" class="notes-viewer-done">Cerrar</button></div></div>';
+    viewer.innerHTML='<div class="notes-viewer-box" role="dialog" aria-modal="true" aria-labelledby="notesViewerTitle"><div class="notes-viewer-head"><div><span class="notes-viewer-kicker">NOTA DEL TERRITORIO</span><h3 id="notesViewerTitle"></h3><small id="notesViewerMeta"></small></div><button type="button" class="notes-viewer-close" aria-label="Cerrar nota">×</button></div><p id="notesViewerText" class="notes-viewer-text"></p><div class="notes-viewer-actions"><button type="button" class="notes-viewer-edit">Editar nota</button><button type="button" class="notes-viewer-delete">Eliminar nota</button><button type="button" class="notes-viewer-done">Cerrar</button></div></div>';
     document.body.appendChild(viewer);
     viewer.addEventListener('click',event=>{if(event.target===viewer)closeViewer();});
     viewer.querySelector('.notes-viewer-close').addEventListener('click',closeViewer);
@@ -1466,6 +1495,10 @@ button:disabled { cursor: not-allowed; opacity: .5; }
     viewer.querySelector('.notes-viewer-edit').addEventListener('click',()=>{
       const page=Number(viewer.dataset.page),key=viewer.dataset.key;
       closeViewer(); openNoteEditor(page,key);
+    });
+    viewer.querySelector('.notes-viewer-delete').addEventListener('click',()=>{
+      const page=Number(viewer.dataset.page),key=viewer.dataset.key;
+      deleteNote(page,key);
     });
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeViewer();});
   }
@@ -1487,7 +1520,10 @@ button:disabled { cursor: not-allowed; opacity: .5; }
       .notes-card-head strong{color:#174d70;}
       .notes-card small{display:block;color:#687d89;margin-top:3px;}
       .notes-card p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;color:#263d4b;}
+      .notes-card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
       .notes-edit-btn{background:#e2edf4;color:#174d70;padding:7px 11px;font-size:.82rem;}
+      .notes-delete-btn,.notes-viewer-delete{background:#fff0ef;color:#a62d2d;border:1px solid #efc4c1;padding:7px 11px;font-size:.82rem;}
+      .notes-delete-btn:hover,.notes-viewer-delete:hover{background:#ffe1df;}
       .notes-empty{background:#f5f9fb;color:#637785;border-radius:10px;padding:13px;font-size:.9rem;}
       .notes-pin-layer{position:absolute;inset:0;z-index:16;pointer-events:none;overflow:visible;}
       .notes-pin{position:absolute;transform:translate(-50%,-50%);width:29px;height:29px;padding:0;border:2px solid #fff;border-radius:50%;background:#d34a42;color:#fff;display:grid;place-items:center;font-size:16px;line-height:1;box-shadow:0 2px 8px #0007;pointer-events:auto;cursor:pointer;}
@@ -1504,6 +1540,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
       .notes-viewer-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#263d4b;background:#f5f9fb;border-radius:12px;padding:13px;margin:16px 0;}
       .notes-viewer-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
       .notes-viewer-actions button{padding:9px 14px;}
+      .notes-viewer-delete{font-size:.9rem;padding:9px 14px;}
       .notes-viewer-done{background:#e8f1f6;color:#174d70;}
       @media(max-width:600px){.notes-panel{padding:11px}.notes-pin{width:27px;height:27px;font-size:15px}.notes-viewer{padding:12px}.notes-viewer-box{padding:15px}}
     `;
